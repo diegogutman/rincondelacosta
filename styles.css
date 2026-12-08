@@ -100,7 +100,6 @@ a { color: inherit; text-decoration: none; }
   transition: transform .2s;
 }
 .card:hover { transform: translateY(-4px); }
-.card.featured { outline: 3px solid var(--sea); }
 .card-img {
   position: relative; overflow: hidden; display: block; width: 100%;
   height: 260px; padding: 0; border: 0; cursor: zoom-in; background: #bfe4ef;
@@ -242,10 +241,8 @@ body { background: #fffdf8; }
     linear-gradient(180deg, #f3dfb6, #e6c78f);
 }
 
-.card:hover .wave { animation-duration: 3s; }
 
 
-.card.featured { outline-color: #f0a83a; }
 .card-body li::before { content: "🌊"; font-size: .8em; }
 
 @keyframes oleaje { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -261,8 +258,8 @@ body { background: #fffdf8; }
 
 /* ===== Fotos en tarjetas ===== */
 .card-img img { position: absolute; inset: 0; transition: transform .6s ease; }
-.card:hover .card-img img { transform: scale(1.05); }
-.card > .beach-waves { position: relative; height: 64px; flex-shrink: 0; bottom: auto; left: auto; right: auto; overflow: hidden; }
+.card-front:hover .card-img img { transform: scale(1.05); }
+.card > .beach-waves { position: relative; z-index: 2; height: 64px; flex-shrink: 0; bottom: auto; left: auto; right: auto; overflow: hidden; }
 .card > .beach-waves .w1 { fill: rgba(14,110,140,.55); bottom: 14px; height: 80%; }
 .card > .beach-waves .w2 { fill: rgba(58,160,191,.75); bottom: 10px; height: 62%; }
 .card > .beach-waves .w3 { fill: rgba(233,247,250,.95); bottom: 8px; height: 34%; }
@@ -297,3 +294,51 @@ body { background: #fffdf8; }
 
 .btn-wa-inline { width: auto; }
 .footer-wa { display: inline-block; margin-top: .4rem; padding: .4rem 1rem; border-radius: 999px; background: var(--wa); color: #fff !important; font-weight: 600; }
+
+
+/* ===== Tarjetas que se dan vuelta ===== */
+.card { perspective: 1400px; overflow: visible; background: transparent; box-shadow: none; }
+.card:hover { transform: none; }
+.card-inner {
+  position: relative; flex: 1; display: grid;
+  transform-style: preserve-3d; transition: transform .7s cubic-bezier(.4,.2,.2,1);
+}
+.card.volteada .card-inner { transform: rotateY(180deg); }
+.card-face {
+  grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background: var(--white); border-radius: var(--radius) var(--radius) 0 0; overflow: hidden;
+  display: flex; flex-direction: column; box-shadow: var(--shadow);
+}
+.card-front { cursor: pointer; transition: box-shadow .2s; }
+.card-front:hover { box-shadow: 0 16px 36px rgba(14,60,80,.2); }
+.card-front:focus-visible { outline: 3px solid var(--sea); outline-offset: 2px; }
+.card-back { transform: rotateY(180deg); padding: 1.2rem; gap: .9rem; }
+.card > .beach-waves { border-radius: 0 0 var(--radius) var(--radius); box-shadow: var(--shadow); }
+
+/* Seleccionada */
+.card { border-radius: var(--radius); transition: box-shadow .3s; }
+.card.seleccionada { box-shadow: 0 0 0 3px #f0a83a, 0 16px 36px rgba(240,168,58,.25); }
+
+.back-head h3 { font-size: 1.15rem; }
+.back-head p { color: var(--muted); font-size: .9rem; }
+.thumbs {
+  flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem;
+  align-content: start; overflow-y: auto;
+}
+.thumbs button {
+  border: 0; padding: 0; cursor: zoom-in; border-radius: 8px; overflow: hidden;
+  aspect-ratio: 1; background: var(--sand);
+}
+.thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+.thumbs button:hover img { transform: scale(1.08); }
+.thumbs button:focus-visible { outline: 3px solid var(--sea); outline-offset: 2px; }
+.back-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.back-actions .btn { text-align: center; padding: .7rem 1rem; }
+
+@media (prefers-reduced-motion: reduce) { .card-inner { transition: none; } }
+
+/* Olas discretas al pie de la tarjeta */
+.card > .beach-waves { height: 18px; background: var(--white); }
+.card > .beach-waves .w1 { fill: rgba(58,160,191,.16); bottom: 0; height: 100%; animation-duration: 16s; }
+.card > .beach-waves .w2 { fill: rgba(14,110,140,.22); bottom: 0; height: 60%; animation-duration: 11s; }
+.card > .beach-waves .w3, .card > .beach-waves .sand { display: none; }

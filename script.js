@@ -63,20 +63,20 @@ const GALERIAS = {
     ["depto-2-3.jpg", "Baño"],
   ],
   4: [
+    ["depto-4-4.jpg", "Dormitorio con cucheta y cama"],
     ["depto-4-1.jpg", "Cocina comedor"],
     ["depto-4-2.jpg", "Cocina comedor"],
     ["depto-4-5.jpg", "Comedor"],
-    ["depto-4-4.jpg", "Dormitorio"],
     ["depto-4-6.jpg", "Dormitorio"],
     ["depto-4-3.jpg", "Baño"],
   ],
   6: [
+    ["depto-6-8.jpg", "Dormitorio en el entrepiso"],
+    ["depto-6-2.jpg", "Dormitorio en planta baja"],
     ["depto-6-3.jpg", "Comedor con entrepiso"],
     ["depto-6-4.jpg", "Cocina comedor"],
-    ["depto-6-2.jpg", "Dormitorio en planta baja"],
     ["depto-6-5.jpg", "Escalera al entrepiso"],
-    ["depto-6-7.jpg", "Dormitorio en el entrepiso"],
-    ["depto-6-8.jpg", "Dormitorio en el entrepiso"],
+    ["depto-6-7.jpg", "Entrepiso"],
     ["depto-6-1.jpg", "Ingreso"],
     ["depto-6-6.jpg", "Baño"],
   ],
@@ -98,12 +98,12 @@ const mostrar = (i) => {
   new Image().src = `img/${fotos[(idx + 1) % fotos.length][0]}`;
 };
 
-const abrir = (n) => {
+const abrir = (n, i = 0) => {
   actual = { n, fotos: GALERIAS[n] };
   ultimoFoco = document.activeElement;
   lb.hidden = false;
   document.body.style.overflow = "hidden";
-  mostrar(0);
+  mostrar(i);
   lb.querySelector(".lb-next").focus();
 };
 
@@ -113,9 +113,50 @@ const cerrar = () => {
   ultimoFoco?.focus();
 };
 
-document.querySelectorAll("[data-galeria]").forEach((el) =>
-  el.addEventListener("click", () => abrir(el.dataset.galeria))
-);
+// ===== Tarjetas: dar vuelta, seleccionar y galería en el dorso =====
+const tarjetas = document.querySelectorAll(".card[data-depto]");
+
+const voltear = (card, mostrarDorso) => {
+  tarjetas.forEach((c) => {
+    const activa = c === card && mostrarDorso;
+    c.classList.toggle("volteada", activa);
+    c.classList.toggle("seleccionada", activa);
+    c.querySelector(".card-back").setAttribute("aria-hidden", !activa);
+    c.querySelector(".card-front").setAttribute("aria-hidden", activa);
+    c.querySelectorAll(".card-back button, .card-back a").forEach((el) => (el.tabIndex = activa ? 0 : -1));
+  });
+  if (mostrarDorso) card.querySelector(".thumbs button")?.focus({ preventScroll: true });
+};
+
+tarjetas.forEach((card) => {
+  const n = card.dataset.depto;
+  const thumbs = card.querySelector(".thumbs");
+  GALERIAS[n].forEach(([archivo, texto], i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", `Ampliar: ${texto}`);
+    b.innerHTML = `<img src="img/${archivo}" alt="${texto}" loading="lazy">`;
+    b.addEventListener("click", () => abrir(n, i));
+    thumbs.appendChild(b);
+  });
+
+  const frente = card.querySelector(".card-front");
+  frente.addEventListener("click", (e) => {
+    if (e.target.closest("a")) return; // el botón Consultar no da vuelta la tarjeta
+    voltear(card, true);
+  });
+  frente.addEventListener("keydown", (e) => {
+    if ((e.key === "Enter" || e.key === " ") && e.target === frente) {
+      e.preventDefault();
+      voltear(card, true);
+    }
+  });
+  card.querySelector(".btn-volver").addEventListener("click", () => {
+    voltear(card, false);
+    frente.focus({ preventScroll: true });
+  });
+});
+voltear(null, false);
 lb.querySelector(".lb-close").addEventListener("click", cerrar);
 lb.querySelector(".lb-prev").addEventListener("click", () => mostrar(idx - 1));
 lb.querySelector(".lb-next").addEventListener("click", () => mostrar(idx + 1));
