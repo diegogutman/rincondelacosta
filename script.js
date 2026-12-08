@@ -171,7 +171,7 @@ tarjetas.forEach((card) => {
     const b = document.createElement("button");
     b.type = "button";
     b.setAttribute("aria-label", `Ampliar foto ${i + 1} de ${total}: ${texto}`);
-    b.innerHTML = `<img src="img/${archivo}" alt="" loading="lazy">`;
+    b.innerHTML = `<img src="img/${archivo}" alt="${texto} del departamento para ${n} personas en Santa Clara del Mar" loading="lazy">`;
     b.addEventListener("click", () => abrir(n, i));
     li.appendChild(b);
     thumbs.appendChild(li);
