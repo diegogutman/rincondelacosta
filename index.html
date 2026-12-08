@@ -59,17 +59,17 @@
       <p class="section-lead">Tres opciones según el tamaño de tu grupo. Todos con las mismas comodidades.</p>
       <div class="cards">
         <article class="card">
-          <div class="card-img manana">
-            <!-- Para usar una foto: reemplazá este div por <img src="img/depto-2.jpg" alt="Departamento para 2 personas"> -->
-            <div class="sun" aria-hidden="true"></div>
-            <span>2</span>
+          <button type="button" class="card-img" data-galeria="2" aria-label="Ver fotos del departamento para 2 personas">
+            <img src="img/depto-2-2.jpg" alt="Departamento para 2 personas" loading="lazy">
+            <span class="badge">2 personas</span>
+            <span class="ver-fotos">📷 Ver 3 fotos</span>
             <div class="beach-waves" aria-hidden="true">
               <svg class="wave w1" viewBox="0 0 1600 100" preserveAspectRatio="none"><path d="M0,50 Q200,15 400,50 T800,50 T1200,50 T1600,50 V100 H0 Z"/></svg>
               <svg class="wave w2" viewBox="0 0 1600 100" preserveAspectRatio="none"><path d="M0,50 Q200,15 400,50 T800,50 T1200,50 T1600,50 V100 H0 Z"/></svg>
               <svg class="wave w3" viewBox="0 0 1600 100" preserveAspectRatio="none"><path d="M0,50 Q200,15 400,50 T800,50 T1200,50 T1600,50 V100 H0 Z"/></svg>
               <div class="sand"></div>
             </div>
-          </div>
+          </button>
           <div class="card-body">
             <h3>Departamento para 2</h3>
             <p>Ideal para parejas que buscan una escapada tranquila cerca del mar.</p>
@@ -82,17 +82,17 @@
           </div>
         </article>
         <article class="card featured">
-          <div class="card-img mediodia">
-            <!-- Para usar una foto: reemplazá este div por <img src="img/depto-4.jpg" alt="Departamento para 4 personas"> -->
-            <div class="sun" aria-hidden="true"></div>
-            <span>4</span>
+          <button type="button" class="card-img" data-galeria="4" aria-label="Ver fotos del departamento para 4 personas">
+            <img src="img/depto-4-1.jpg" alt="Departamento para 4 personas" loading="lazy">
+            <span class="badge">4 personas</span>
+            <span class="ver-fotos">📷 Ver 6 fotos</span>
             <div class="beach-waves" aria-hidden="true">
               <svg class="wave w1" viewBox="0 0 1600 100" preserveAspectRatio="none"><path d="M0,50 Q200,15 400,50 T800,50 T1200,50 T1600,50 V100 H0 Z"/></svg>
               <svg class="wave w2" viewBox="0 0 1600 100" preserveAspectRatio="none"><path d="M0,50 Q200,15 400,50 T800,50 T1200,50 T1600,50 V100 H0 Z"/></svg>
               <svg class="wave w3" viewBox="0 0 1600 100" preserveAspectRatio="none"><path d="M0,50 Q200,15 400,50 T800,50 T1200,50 T1600,50 V100 H0 Z"/></svg>
               <div class="sand"></div>
             </div>
-          </div>
+          </button>
           <div class="card-body">
             <h3>Departamento para 4</h3>
             <p>Pensado para familias o grupos chicos, con espacio para todos.</p>
@@ -105,17 +105,17 @@
           </div>
         </article>
         <article class="card">
-          <div class="card-img atardecer">
-            <!-- Para usar una foto: reemplazá este div por <img src="img/depto-6.jpg" alt="Departamento para 6 personas"> -->
-            <div class="sun" aria-hidden="true"></div>
-            <span>6</span>
+          <button type="button" class="card-img" data-galeria="6" aria-label="Ver fotos del departamento para 6 personas">
+            <img src="img/depto-6-3.jpg" alt="Departamento para 6 personas" loading="lazy">
+            <span class="badge">6 personas</span>
+            <span class="ver-fotos">📷 Ver 8 fotos</span>
             <div class="beach-waves" aria-hidden="true">
               <svg class="wave w1" viewBox="0 0 1600 100" preserveAspectRatio="none"><path d="M0,50 Q200,15 400,50 T800,50 T1200,50 T1600,50 V100 H0 Z"/></svg>
               <svg class="wave w2" viewBox="0 0 1600 100" preserveAspectRatio="none"><path d="M0,50 Q200,15 400,50 T800,50 T1200,50 T1600,50 V100 H0 Z"/></svg>
               <svg class="wave w3" viewBox="0 0 1600 100" preserveAspectRatio="none"><path d="M0,50 Q200,15 400,50 T800,50 T1200,50 T1600,50 V100 H0 Z"/></svg>
               <div class="sand"></div>
             </div>
-          </div>
+          </button>
           <div class="card-body">
             <h3>Departamento para 6</h3>
             <p>Amplio y cómodo para familias grandes o grupos de amigos.</p>
@@ -205,7 +205,7 @@
           <div><span>Ingreso</span><strong>14 hs</strong></div>
           <div><span>Egreso</span><strong>10 hs</strong></div>
         </div>
-        <p class="contact-phone">📱 <a href="https://wa.me/5491167271080" target="_blank" rel="noopener">11 6727-1080</a></p>
+        <a class="btn btn-wa btn-wa-inline js-wa" href="#" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
       </div>
       <form id="consulta" class="form">
         <label>Nombre
@@ -245,7 +245,7 @@
   <footer class="footer">
     <div class="wrap">
       <p><strong>Rincón de la Costa</strong> · Departamentos temporarios en Santa Clara del Mar</p>
-      <p>WhatsApp: <a href="https://wa.me/5491167271080" target="_blank" rel="noopener">11 6727-1080</a></p>
+      <p><a class="footer-wa js-wa" href="#" target="_blank" rel="noopener">Escribinos por WhatsApp</a></p>
       <p class="small">© <span id="year"></span> rincondelacosta.com</p>
     </div>
   </footer>
@@ -253,6 +253,16 @@
   <a class="wa-float" id="wa-float" href="#" aria-label="Escribinos por WhatsApp" target="_blank" rel="noopener">
     <svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>
   </a>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Galería de fotos">
+    <button class="lb-close" aria-label="Cerrar">✕</button>
+    <button class="lb-prev" aria-label="Foto anterior">‹</button>
+    <figure>
+      <img id="lb-img" alt="">
+      <figcaption id="lb-cap"></figcaption>
+    </figure>
+    <button class="lb-next" aria-label="Foto siguiente">›</button>
+  </div>
 
   <script src="script.js"></script>
 </body>

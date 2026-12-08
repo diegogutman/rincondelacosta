@@ -6,9 +6,8 @@ const waLink = (text) =>
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-document.getElementById("wa-float").href = waLink(
-  "Hola! Quería consultar por los departamentos en Santa Clara del Mar."
-);
+const saludo = "Hola! Quería consultar por los departamentos en Santa Clara del Mar.";
+document.querySelectorAll("#wa-float, .js-wa").forEach((a) => (a.href = waLink(saludo)));
 
 const form = document.getElementById("consulta");
 
@@ -54,4 +53,84 @@ form.addEventListener("submit", (e) => {
   if (d.telefono.value.trim()) msg += `\n• Teléfono: ${d.telefono.value.trim()}`;
   if (d.mensaje.value.trim()) msg += `\n\n${d.mensaje.value.trim()}`;
   window.open(waLink(msg), "_blank", "noopener");
+});
+
+// ===== Galerías de fotos =====
+const GALERIAS = {
+  2: [
+    ["depto-2-2.jpg", "Dormitorio con cama matrimonial"],
+    ["depto-2-1.jpg", "Ambiente con cocina"],
+    ["depto-2-3.jpg", "Baño"],
+  ],
+  4: [
+    ["depto-4-1.jpg", "Cocina comedor"],
+    ["depto-4-2.jpg", "Cocina comedor"],
+    ["depto-4-5.jpg", "Comedor"],
+    ["depto-4-4.jpg", "Dormitorio"],
+    ["depto-4-6.jpg", "Dormitorio"],
+    ["depto-4-3.jpg", "Baño"],
+  ],
+  6: [
+    ["depto-6-3.jpg", "Comedor con entrepiso"],
+    ["depto-6-4.jpg", "Cocina comedor"],
+    ["depto-6-2.jpg", "Dormitorio en planta baja"],
+    ["depto-6-5.jpg", "Escalera al entrepiso"],
+    ["depto-6-7.jpg", "Dormitorio en el entrepiso"],
+    ["depto-6-8.jpg", "Dormitorio en el entrepiso"],
+    ["depto-6-1.jpg", "Ingreso"],
+    ["depto-6-6.jpg", "Baño"],
+  ],
+};
+
+const lb = document.getElementById("lightbox");
+const lbImg = document.getElementById("lb-img");
+const lbCap = document.getElementById("lb-cap");
+let actual = { n: null, fotos: [] }, idx = 0, ultimoFoco = null, toqueX = null;
+
+const mostrar = (i) => {
+  const fotos = actual.fotos;
+  idx = (i + fotos.length) % fotos.length;
+  const [archivo, texto] = fotos[idx];
+  lbImg.src = `img/${archivo}`;
+  lbImg.alt = `${texto} · Departamento para ${actual.n} personas`;
+  lbCap.textContent = `Depto. para ${actual.n} · ${texto} (${idx + 1}/${fotos.length})`;
+  // precargar la siguiente
+  new Image().src = `img/${fotos[(idx + 1) % fotos.length][0]}`;
+};
+
+const abrir = (n) => {
+  actual = { n, fotos: GALERIAS[n] };
+  ultimoFoco = document.activeElement;
+  lb.hidden = false;
+  document.body.style.overflow = "hidden";
+  mostrar(0);
+  lb.querySelector(".lb-next").focus();
+};
+
+const cerrar = () => {
+  lb.hidden = true;
+  document.body.style.overflow = "";
+  ultimoFoco?.focus();
+};
+
+document.querySelectorAll("[data-galeria]").forEach((el) =>
+  el.addEventListener("click", () => abrir(el.dataset.galeria))
+);
+lb.querySelector(".lb-close").addEventListener("click", cerrar);
+lb.querySelector(".lb-prev").addEventListener("click", () => mostrar(idx - 1));
+lb.querySelector(".lb-next").addEventListener("click", () => mostrar(idx + 1));
+lb.addEventListener("click", (e) => { if (e.target === lb) cerrar(); });
+document.addEventListener("keydown", (e) => {
+  if (lb.hidden) return;
+  if (e.key === "Escape") cerrar();
+  if (e.key === "ArrowLeft") mostrar(idx - 1);
+  if (e.key === "ArrowRight") mostrar(idx + 1);
+});
+// Deslizar con el dedo en el celular
+lb.addEventListener("touchstart", (e) => (toqueX = e.touches[0].clientX), { passive: true });
+lb.addEventListener("touchend", (e) => {
+  if (toqueX === null) return;
+  const dx = e.changedTouches[0].clientX - toqueX;
+  if (Math.abs(dx) > 40) mostrar(idx + (dx < 0 ? 1 : -1));
+  toqueX = null;
 });
