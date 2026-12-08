@@ -71,7 +71,7 @@ const GALERIAS = {
     ["depto-4-3.jpg", "Baño"],
   ],
   6: [
-    ["depto-6-8.jpg", "Dormitorio en el entrepiso"],
+    ["depto-6-8.jpg", "Entrepiso: cama matrimonial y cama de una plaza"],
     ["depto-6-2.jpg", "Dormitorio en planta baja"],
     ["depto-6-3.jpg", "Comedor con entrepiso"],
     ["depto-6-4.jpg", "Cocina comedor"],
