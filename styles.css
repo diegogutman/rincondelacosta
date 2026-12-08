@@ -189,3 +189,5 @@ a { color: inherit; text-decoration: none; }
 .horarios strong { font-size: 1.5rem; }
 .hl-horarios { grid-column: 1 / -1; text-align: center; color: var(--muted); margin-top: .5rem; }
 .hl-horarios strong { color: var(--sea); }
+
+.como-llegar { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.5rem; }
