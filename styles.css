@@ -204,22 +204,13 @@ body { background: #fffdf8; }
   padding-bottom: 8rem;
 }
 .hero h1, .hero .lead { text-shadow: 0 2px 18px rgba(5,50,70,.35); }
-.hero-sun {
-  position: absolute; top: 3.5rem; right: 8%;
-  width: 130px; height: 130px; border-radius: 50%;
-  background: radial-gradient(circle, #fff6cc 0%, var(--sun) 55%, rgba(255,209,102,0) 72%);
-  box-shadow: 0 0 80px 30px rgba(255,209,102,.35);
-  animation: brillo 6s ease-in-out infinite;
-}
 
 @keyframes brillo { 0%,100% { opacity: .9; filter: brightness(1); } 50% { opacity: 1; filter: brightness(1.12); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-sun { animation: none; }
-}
+  }
 @media (max-width: 640px) {
-  .hero-sun { width: 80px; height: 80px; top: 2rem; right: 6%; }
-}
+  }
 
 /* ===== Fotos en tarjetas ===== */
 .card-img img { position: absolute; inset: 0; transition: transform .6s ease; }
@@ -304,3 +295,25 @@ body { background: #fffdf8; }
 .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .3rem 0 .6rem; flex: 1; align-content: flex-start; }
 .chips span { font-size: .78rem; font-weight: 600; color: var(--sea-dark); background: #e6f2f5; padding: .25rem .65rem; border-radius: 999px; }
 .card-face { border-radius: var(--radius); }
+
+
+/* ===== Portada con foto de la casa ===== */
+.hero {
+  background:
+    linear-gradient(90deg, rgba(8,38,52,.85) 0%, rgba(8,38,52,.6) 35%, rgba(8,38,52,.1) 55%, rgba(8,38,52,0) 100%),
+    url("img/portada.jpg") center 40% / cover no-repeat;
+  min-height: min(50vw, 88vh);
+  display: flex; align-items: center;
+  padding: 5rem 0 6rem;
+}
+.hero-inner { max-width: 1120px; }
+.hero-inner > * { max-width: 520px; }
+.hero h1 { font-size: clamp(2rem, 4vw, 3rem); }
+@media (max-width: 900px) {
+  .hero {
+    background:
+      linear-gradient(180deg, rgba(8,38,52,.6) 0%, rgba(8,38,52,.78) 100%),
+      url("img/portada.jpg") 65% center / cover no-repeat;
+    min-height: 0; padding: 5rem 0 6rem;
+  }
+}
