@@ -188,27 +188,20 @@ a { color: inherit; text-decoration: none; }
 
 .como-llegar { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.5rem; }
 
-
 /* ===== Temática playa ===== */
 :root { --sand: #f7efdf; --sand-dark: #ecd9b4; --sun: #ffd166; --foam: #e9f7fa; }
 
 body { background: #fffdf8; }
 
-/* Arena con textura sutil */
-.section.alt {
-  background:
-    radial-gradient(rgba(190,160,110,.18) 1px, transparent 1.4px) 0 0 / 14px 14px,
-    radial-gradient(rgba(190,160,110,.12) 1px, transparent 1.4px) 7px 7px / 14px 14px,
-    var(--sand);
-}
+.section.alt { background: var(--sand); }
 .feature { box-shadow: 0 6px 18px rgba(160,130,80,.10); }
 .feature svg { background: #fff3d6; stroke: #d08a1e; }
 .distances li { background: var(--sand); }
 
-/* Hero: cielo → mar, sol y olas animadas */
+/* Hero: cielo → mar y sol */
 .hero {
   background: linear-gradient(180deg, #7cc8de 0%, #3aa0bf 45%, #0e6e8c 80%, #0a4f66 100%);
-  padding-bottom: 10rem;
+  padding-bottom: 8rem;
 }
 .hero h1, .hero .lead { text-shadow: 0 2px 18px rgba(5,50,70,.35); }
 .hero-sun {
@@ -218,52 +211,19 @@ body { background: #fffdf8; }
   box-shadow: 0 0 80px 30px rgba(255,209,102,.35);
   animation: brillo 6s ease-in-out infinite;
 }
-.hero-waves { position: absolute; left: 0; right: 0; bottom: -1px; height: 120px; }
 
-/* Olas compartidas (hero y tarjetas) */
-.wave {
-  position: absolute; left: 0; bottom: 0;
-  width: 200%; height: 100%;
-  animation: oleaje linear infinite;
-}
-.hero-waves .w1 { fill: rgba(255,255,255,.25); height: 100%; animation-duration: 18s; }
-.hero-waves .w2 { fill: rgba(255,255,255,.45); height: 75%;  animation-duration: 12s; animation-direction: reverse; }
-.hero-waves .w3 { fill: #fffdf8;               height: 50%;  animation-duration: 9s; }
-
-.beach-waves { position: absolute; left: 0; right: 0; bottom: 0; height: 58%; z-index: 2; }
-.beach-waves .w1 { fill: rgba(14,110,140,.55); bottom: 28px; height: 70%; animation-duration: 9s; }
-.beach-waves .w2 { fill: rgba(58,160,191,.75); bottom: 22px; height: 55%; animation-duration: 6s; animation-direction: reverse; }
-.beach-waves .w3 { fill: rgba(233,247,250,.95); bottom: 16px; height: 30%; animation-duration: 4.5s; }
-.beach-waves .sand {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 24px;
-  background:
-    radial-gradient(rgba(170,130,70,.35) 1px, transparent 1.5px) 0 0 / 8px 8px,
-    linear-gradient(180deg, #f3dfb6, #e6c78f);
-}
-
-
-
-.card-body li::before { content: "🌊"; font-size: .8em; }
-
-@keyframes oleaje { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes brillo { 0%,100% { opacity: .9; filter: brightness(1); } 50% { opacity: 1; filter: brightness(1.12); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .wave, .hero-sun { animation: none; }
+  .hero-sun { animation: none; }
 }
 @media (max-width: 640px) {
   .hero-sun { width: 80px; height: 80px; top: 2rem; right: 6%; }
 }
 
-
 /* ===== Fotos en tarjetas ===== */
 .card-img img { position: absolute; inset: 0; transition: transform .6s ease; }
 .card-front:hover .card-img img { transform: scale(1.05); }
-.card > .beach-waves { position: relative; z-index: 2; height: 64px; flex-shrink: 0; bottom: auto; left: auto; right: auto; overflow: hidden; }
-.card > .beach-waves .w1 { fill: rgba(14,110,140,.55); bottom: 14px; height: 80%; }
-.card > .beach-waves .w2 { fill: rgba(58,160,191,.75); bottom: 10px; height: 62%; }
-.card > .beach-waves .w3 { fill: rgba(233,247,250,.95); bottom: 8px; height: 34%; }
-.card > .beach-waves .sand { height: 14px; }
 .card-img .badge, .card-img .ver-fotos {
   position: absolute; z-index: 3; top: 12px;
   padding: .3rem .75rem; border-radius: 999px; font-size: .85rem; font-weight: 700;
@@ -295,7 +255,6 @@ body { background: #fffdf8; }
 .btn-wa-inline { width: auto; }
 .footer-wa { display: inline-block; margin-top: .4rem; padding: .4rem 1rem; border-radius: 999px; background: var(--wa); color: #fff !important; font-weight: 600; }
 
-
 /* ===== Tarjetas que se dan vuelta ===== */
 .card { perspective: 1400px; overflow: visible; background: transparent; box-shadow: none; }
 .card:hover { transform: none; }
@@ -313,8 +272,7 @@ body { background: #fffdf8; }
 .card-front:hover { box-shadow: 0 16px 36px rgba(14,60,80,.2); }
 .card-front:focus-visible { outline: 3px solid var(--sea); outline-offset: 2px; }
 .card-back { transform: rotateY(180deg); padding: 1.2rem; gap: .9rem; }
-.card > .beach-waves { border-radius: 0 0 var(--radius) var(--radius); box-shadow: var(--shadow); }
-
+.card > 
 /* Seleccionada */
 .card { border-radius: var(--radius); transition: box-shadow .3s; }
 .card.seleccionada { box-shadow: 0 0 0 3px #f0a83a, 0 16px 36px rgba(240,168,58,.25); }
@@ -337,8 +295,12 @@ body { background: #fffdf8; }
 
 @media (prefers-reduced-motion: reduce) { .card-inner { transition: none; } }
 
-/* Olas discretas al pie de la tarjeta */
-.card > .beach-waves { height: 18px; background: var(--white); }
-.card > .beach-waves .w1 { fill: rgba(58,160,191,.16); bottom: 0; height: 100%; animation-duration: 16s; }
-.card > .beach-waves .w2 { fill: rgba(14,110,140,.22); bottom: 0; height: 60%; animation-duration: 11s; }
-.card > .beach-waves .w3, .card > .beach-waves .sand { display: none; }
+/* ===== Info de cada departamento ===== */
+.card-desc { color: var(--muted); }
+.card-label { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--sea) !important; margin-top: .2rem; }
+.card-body ul.dist { gap: .45rem; flex: 0; margin-bottom: 0; }
+.card-body ul.dist li { display: flex; gap: .6rem; align-items: flex-start; }
+.card-body ul.dist li::before { content: none; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .3rem 0 .6rem; flex: 1; align-content: flex-start; }
+.chips span { font-size: .78rem; font-weight: 600; color: var(--sea-dark); background: #e6f2f5; padding: .25rem .65rem; border-radius: 999px; }
+.card-face { border-radius: var(--radius); }
