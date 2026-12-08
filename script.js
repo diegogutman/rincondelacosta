@@ -36,14 +36,43 @@ form.desde.min = hoy;
 form.hasta.min = hoy;
 form.desde.addEventListener("change", () => {
   form.hasta.min = form.desde.value;
-  if (form.hasta.value && form.hasta.value <= form.desde.value) form.hasta.value = "";
+  validarFechas();
 });
+form.hasta.addEventListener("change", validarFechas);
+
+const errFechas = document.getElementById("err-fechas");
+const estado = document.getElementById("form-estado");
+
+function validarFechas() {
+  const { desde, hasta } = form.elements;
+  const mal = desde.value && hasta.value && hasta.value <= desde.value;
+  errFechas.textContent = mal ? "La fecha de salida tiene que ser posterior a la de llegada." : "";
+  if (mal) hasta.setAttribute("aria-invalid", "true");
+  else if (hasta.value) hasta.setAttribute("aria-invalid", "false");
+  return !mal;
+}
 
 const fmt = (iso) => iso.split("-").reverse().join("/");
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
   const d = form.elements;
+  estado.textContent = "";
+
+  // Validación accesible: marcar campos, anunciar y llevar el foco al primero con error
+  const requeridos = [d.nombre, d.desde, d.hasta];
+  requeridos.forEach((el) => el.setAttribute("aria-invalid", el.value.trim() ? "false" : "true"));
+  const fechasOk = validarFechas();
+  const primero = requeridos.find((el) => !el.value.trim()) || (!fechasOk && d.hasta);
+  if (primero) {
+    estado.textContent = !fechasOk && primero === d.hasta
+      ? "Revisá las fechas: la salida tiene que ser posterior a la llegada."
+      : "Faltan completar campos obligatorios: nombre, llegada y salida.";
+    estado.classList.add("error");
+    primero.focus();
+    return;
+  }
+  estado.classList.remove("error");
   let msg =
     `Hola! Soy ${d.nombre.value.trim()}. Quería consultar disponibilidad:\n` +
     `• Departamento para ${d.capacidad.value} personas\n` +
@@ -53,6 +82,7 @@ form.addEventListener("submit", (e) => {
   if (d.telefono.value.trim()) msg += `\n• Teléfono: ${d.telefono.value.trim()}`;
   if (d.mensaje.value.trim()) msg += `\n\n${d.mensaje.value.trim()}`;
   window.open(waLink(msg), "_blank", "noopener");
+  estado.textContent = "Listo: abrimos WhatsApp en una pestaña nueva con tu consulta. Solo falta tocar Enviar.";
 });
 
 // ===== Galerías de fotos =====
@@ -98,9 +128,12 @@ const mostrar = (i) => {
   new Image().src = `img/${fotos[(idx + 1) % fotos.length][0]}`;
 };
 
+const fondo = () => document.querySelectorAll("body > :not(#lightbox):not(script)");
+
 const abrir = (n, i = 0) => {
   actual = { n, fotos: GALERIAS[n] };
   ultimoFoco = document.activeElement;
+  fondo().forEach((el) => (el.inert = true));
   lb.hidden = false;
   document.body.style.overflow = "hidden";
   mostrar(i);
@@ -109,6 +142,7 @@ const abrir = (n, i = 0) => {
 
 const cerrar = () => {
   lb.hidden = true;
+  fondo().forEach((el) => (el.inert = false));
   document.body.style.overflow = "";
   ultimoFoco?.focus();
 };
@@ -121,9 +155,9 @@ const voltear = (card, mostrarDorso) => {
     const activa = c === card && mostrarDorso;
     c.classList.toggle("volteada", activa);
     c.classList.toggle("seleccionada", activa);
-    c.querySelector(".card-back").setAttribute("aria-hidden", !activa);
-    c.querySelector(".card-front").setAttribute("aria-hidden", activa);
-    c.querySelectorAll(".card-back button, .card-back a").forEach((el) => (el.tabIndex = activa ? 0 : -1));
+    c.querySelector(".card-back").inert = !activa;
+    c.querySelector(".card-front").inert = activa;
+    c.querySelector(".js-ver-fotos").setAttribute("aria-expanded", activa);
   });
   if (mostrarDorso) card.querySelector(".thumbs button")?.focus({ preventScroll: true });
 };
@@ -131,29 +165,28 @@ const voltear = (card, mostrarDorso) => {
 tarjetas.forEach((card) => {
   const n = card.dataset.depto;
   const thumbs = card.querySelector(".thumbs");
+  const total = GALERIAS[n].length;
   GALERIAS[n].forEach(([archivo, texto], i) => {
+    const li = document.createElement("li");
     const b = document.createElement("button");
     b.type = "button";
-    b.setAttribute("aria-label", `Ampliar: ${texto}`);
-    b.innerHTML = `<img src="img/${archivo}" alt="${texto}" loading="lazy">`;
+    b.setAttribute("aria-label", `Ampliar foto ${i + 1} de ${total}: ${texto}`);
+    b.innerHTML = `<img src="img/${archivo}" alt="" loading="lazy">`;
     b.addEventListener("click", () => abrir(n, i));
-    thumbs.appendChild(b);
+    li.appendChild(b);
+    thumbs.appendChild(li);
   });
 
   const frente = card.querySelector(".card-front");
+  const verFotos = card.querySelector(".js-ver-fotos");
+  // El control accesible es el botón de la foto; con el mouse también se puede tocar cualquier parte del frente
   frente.addEventListener("click", (e) => {
     if (e.target.closest("a")) return; // el botón Consultar no da vuelta la tarjeta
     voltear(card, true);
   });
-  frente.addEventListener("keydown", (e) => {
-    if ((e.key === "Enter" || e.key === " ") && e.target === frente) {
-      e.preventDefault();
-      voltear(card, true);
-    }
-  });
   card.querySelector(".btn-volver").addEventListener("click", () => {
     voltear(card, false);
-    frente.focus({ preventScroll: true });
+    verFotos.focus({ preventScroll: true });
   });
 });
 voltear(null, false);
@@ -164,6 +197,13 @@ lb.addEventListener("click", (e) => { if (e.target === lb) cerrar(); });
 document.addEventListener("keydown", (e) => {
   if (lb.hidden) return;
   if (e.key === "Escape") cerrar();
+  if (e.key === "Tab") {
+    // mantener el foco dentro del modal
+    const focos = [...lb.querySelectorAll("button")];
+    const i = focos.indexOf(document.activeElement);
+    e.preventDefault();
+    focos[(i + (e.shiftKey ? -1 : 1) + focos.length) % focos.length].focus();
+  }
   if (e.key === "ArrowLeft") mostrar(idx - 1);
   if (e.key === "ArrowRight") mostrar(idx + 1);
 });
