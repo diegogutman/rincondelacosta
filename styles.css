@@ -262,11 +262,11 @@ body { background: #fffdf8; }
 /* ===== Fotos en tarjetas ===== */
 .card-img img { position: absolute; inset: 0; transition: transform .6s ease; }
 .card:hover .card-img img { transform: scale(1.05); }
-.card-img .beach-waves { height: 34%; }
-.card-img .beach-waves .w1 { fill: rgba(14,110,140,.45); bottom: 20px; }
-.card-img .beach-waves .w2 { fill: rgba(58,160,191,.6); bottom: 16px; }
-.card-img .beach-waves .w3 { fill: rgba(233,247,250,.92); bottom: 12px; }
-.card-img .beach-waves .sand { height: 16px; }
+.card > .beach-waves { position: relative; height: 64px; flex-shrink: 0; bottom: auto; left: auto; right: auto; overflow: hidden; }
+.card > .beach-waves .w1 { fill: rgba(14,110,140,.55); bottom: 14px; height: 80%; }
+.card > .beach-waves .w2 { fill: rgba(58,160,191,.75); bottom: 10px; height: 62%; }
+.card > .beach-waves .w3 { fill: rgba(233,247,250,.95); bottom: 8px; height: 34%; }
+.card > .beach-waves .sand { height: 14px; }
 .card-img .badge, .card-img .ver-fotos {
   position: absolute; z-index: 3; top: 12px;
   padding: .3rem .75rem; border-radius: 999px; font-size: .85rem; font-weight: 700;
