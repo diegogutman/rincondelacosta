@@ -458,3 +458,9 @@ ul.thumbs button { width: 100%; }
 .card-actions .btn { text-align: center; padding: .7rem 1rem; }
 .card-actions .btn-outline { position: relative; z-index: 2; }
 @media (prefers-reduced-motion: reduce) { .card.card-simple:hover, .card-simple:hover .card-img img { transform: none; } }
+
+.consejos { list-style: none; padding: 0; grid-template-columns: repeat(2, 1fr); }
+.consejos h3 { font-size: 1.1rem; margin-bottom: .3rem; }
+.consejos p { color: var(--muted); }
+@media (max-width: 640px) { .consejos { grid-template-columns: 1fr; } }
+.footer a:not(.xlink):not(.btn) { color: var(--white); }

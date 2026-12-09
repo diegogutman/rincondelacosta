@@ -54,4 +54,9 @@
     <image:image><image:loc>https://rincondelacosta.com/img/depto-6-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://rincondelacosta.com/img/depto-6-6.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://rincondelacosta.com/pesca-y-alojamiento/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <image:image><image:loc>https://rincondelacosta.com/img/pesca-el-mariscal.jpg</image:loc></image:image>
+  </url>
 </urlset>

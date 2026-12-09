@@ -249,3 +249,190 @@ for n in DEPTOS:
     destino.parent.mkdir(exist_ok=True)
     destino.write_text(pagina(n), encoding="utf-8")
     print("generado", destino.relative_to(RAIZ))
+
+
+# ===================== Guía: pesca y alojamiento =====================
+MARISCAL = "https://pescaelmariscal.com/"
+GUIA = "/pesca-y-alojamiento/"
+FAQ_GUIA = [
+    ("¿Dónde me alojo si voy a pescar a Santa Clara del Mar?",
+     "En Rincón de la Costa hay departamentos temporarios para 2, 4 y 6 personas en Santa Clara del Mar, a 10 cuadras del mar, con patio con parrilla. Las excursiones de pesca embarcada de El Mariscal salen desde la playa de la misma localidad."),
+    ("¿Cómo es la excursión de pesca embarcada?",
+     "El Mariscal hace salidas en semirrígido de 4 a 6 horas mar adentro, con equipo de pesca, carnada, patrón, guía y chalecos salvavidas incluidos, para hasta 8 pescadores por bote. Salen desde la playa de Santa Clara del Mar, junto a las escolleras."),
+    ("¿Conviene llegar el día anterior a la excursión?",
+     "Sí: las salidas son a primera hora, así que alojarte en Santa Clara del Mar desde el día anterior te permite salir descansado. El ingreso a los departamentos es desde las 14 hs."),
+    ("¿Qué pasa si el mar no está para salir?",
+     "Cada salida depende del viento y del estado del mar; si no se puede salir, la excursión se reprograma. Por eso conviene dejar algún día de margen en la estadía."),
+    ("¿Puedo cocinar lo que pesco?",
+     "Lo que se pesca en la excursión vuelve con vos, y los departamentos de Rincón de la Costa tienen patio con parrilla y cocina equipada."),
+    ("¿Cómo reservo la pesca y el alojamiento?",
+     "Se consultan por separado: la excursión en pescaelmariscal.com y el departamento por WhatsApp desde rincondelacosta.com."),
+]
+
+
+def pagina_guia():
+    canonica = SITIO + GUIA
+    titulo = "Pesca embarcada y alojamiento en Santa Clara del Mar | Rincón de la Costa"
+    descripcion = "Cómo combinar una excursión de pesca embarcada con El Mariscal y alojarte en Santa Clara del Mar: departamentos para 2, 4 y 6 personas con parrilla, a 10 cuadras del mar."
+    ld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": canonica + "#pagina",
+            "url": canonica,
+            "name": "Pesca embarcada y alojamiento en Santa Clara del Mar",
+            "description": descripcion,
+            "inLanguage": "es-AR",
+            "primaryImageOfPage": SITIO + "/img/pesca-el-mariscal.jpg",
+            "about": [
+                {"@id": SITIO + "/#alojamiento"},
+                {"@type": ["LocalBusiness", "TouristAttraction"], "@id": MARISCAL + "#negocio",
+                 "name": "Excursiones de pesca El Mariscal", "url": MARISCAL},
+            ],
+            "mentions": [{"@id": SITIO + url(n) + "#departamento"} for n in DEPTOS],
+            "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Inicio", "item": SITIO + "/"},
+                {"@type": "ListItem", "position": 2, "name": "Pesca y alojamiento", "item": canonica},
+            ]},
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                for q, a in FAQ_GUIA
+            ],
+        },
+    ]
+    ld_html = "\n".join(
+        f'  <script type="application/ld+json">\n{json.dumps(x, ensure_ascii=False, indent=2)}\n  </script>' for x in ld
+    )
+    deptos = "\n".join(
+        f'''        <li><a class="otro" href="{url(m)}">
+          <img src="/img/{GALERIAS[m][0][0]}" alt="" width="960" height="1280" loading="lazy">
+          <span><strong>Departamento para {m} personas</strong>{html.escape(DATOS[m]["desc"])}</span>
+        </a></li>'''
+        for m in DEPTOS
+    )
+    faq = "\n".join(
+        f"        <details>\n          <summary>{html.escape(q)}</summary>\n          <p>{html.escape(a)}</p>\n        </details>"
+        for q, a in FAQ_GUIA
+    )
+    nueva = '<span class="sr-only"> (se abre en una pestaña nueva)</span>'
+    return f"""<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{titulo}</title>
+  <meta name="description" content="{html.escape(descripcion)}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0e6e8c">
+  <link rel="canonical" href="{canonica}">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="Rincón de la Costa">
+  <meta property="og:title" content="{titulo}">
+  <meta property="og:description" content="{html.escape(descripcion)}">
+  <meta property="og:url" content="{canonica}">
+  <meta property="og:image" content="{SITIO}/img/pesca-el-mariscal.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+{ld_html}
+  <link rel="stylesheet" href="/styles.css?v={css_version}">
+</head>
+<body>
+  <!-- Página generada por _herramientas/generar_deptos.py: no editar a mano -->
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  {encabezado}
+
+  <main id="contenido" tabindex="-1">
+
+  <section class="section depto-head">
+    <div class="wrap">
+      <nav class="migas" aria-label="Ruta de navegación">
+        <ol>
+          <li><a href="/">Inicio</a></li>
+          <li aria-current="page">Pesca y alojamiento</li>
+        </ol>
+      </nav>
+      <h1>Pesca embarcada y alojamiento en Santa Clara del Mar</h1>
+      <p class="section-lead">Si venís a Santa Clara del Mar a pescar, podés combinar una excursión de pesca embarcada con <a class="xlink" href="{MARISCAL}" target="_blank" rel="noopener">El Mariscal{nueva}</a> y alojarte en los departamentos de Rincón de la Costa, en la misma localidad.</p>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="h-excursion">
+    <div class="wrap ubicacion">
+      <div>
+        <h2 id="h-excursion">La excursión de pesca</h2>
+        <ul class="distances">
+          <li><span>Embarcación</span><strong>Semirrígido</strong></li>
+          <li><span>Duración</span><strong>4 a 6 horas</strong></li>
+          <li><span>Pescadores por bote</span><strong>Hasta 8</strong></li>
+          <li><span>Incluye</span><strong>Equipo, carnada y guía</strong></li>
+          <li><span>Salida</span><strong>Playa de Santa Clara del Mar</strong></li>
+        </ul>
+        <p class="depto-mapa">Las salidas son a primera hora y dependen del viento y del estado del mar: si no se puede salir, se reprograma.</p>
+        <p class="depto-mapa"><a class="btn btn-go" href="{MARISCAL}" target="_blank" rel="noopener">Ver las excursiones de El Mariscal{nueva}</a></p>
+      </div>
+      <figure class="zona-foto">
+        <img src="/img/pesca-el-mariscal.jpg" alt="Tres pescadores con chalecos salvavidas sosteniendo un tiburón a bordo del semirrígido El Mariscal" width="731" height="548" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-alojamiento">
+    <div class="wrap">
+      <h2 id="h-alojamiento">Dónde alojarte</h2>
+      <p class="section-lead">Departamentos temporarios a 10 cuadras del mar, con wifi, agua caliente y patio con parrilla. Ingreso desde las 14 hs y egreso hasta las 10 hs.</p>
+      <ul class="otros">
+{deptos}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="h-organizar">
+    <div class="wrap">
+      <h2 id="h-organizar">Cómo organizar el viaje</h2>
+      <ul class="features consejos">
+        <li class="feature"><h3>Llegá el día anterior</h3><p>Las salidas son a primera hora: dormir en Santa Clara del Mar te permite salir descansado.</p></li>
+        <li class="feature"><h3>Elegí según el grupo</h3><p>El bote lleva hasta 8 pescadores y los departamentos son para 2, 4 y 6 personas.</p></li>
+        <li class="feature"><h3>Dejá un día de margen</h3><p>Si el mar no está para salir, la excursión se reprograma.</p></li>
+        <li class="feature"><h3>Cociná lo que pescás</h3><p>Lo que sacás vuelve con vos, y los departamentos tienen parrilla y cocina equipada.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-faq-guia">
+    <div class="wrap">
+      <h2 id="h-faq-guia">Preguntas frecuentes</h2>
+      <div class="faq">
+{faq}
+      </div>
+    </div>
+  </section>
+
+  {contacto}
+
+  </main>
+
+  {pie}
+
+  {flotante}
+
+  {visor}
+
+  <script src="/script.js?v={version}"></script>
+</body>
+</html>
+"""
+
+
+destino = RAIZ / GUIA.strip("/") / "index.html"
+destino.parent.mkdir(exist_ok=True)
+destino.write_text(pagina_guia(), encoding="utf-8")
+print("generado", destino.relative_to(RAIZ))
