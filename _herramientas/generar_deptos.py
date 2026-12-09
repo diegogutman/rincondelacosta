@@ -8,7 +8,7 @@ Fuente única de datos:
   - TEXTOS (abajo): texto propio de cada página, para ampliar más adelante.
 
 Uso: python3 _herramientas/generar_deptos.py   (desde la raíz del repo)
-La carpeta empieza con "_" para que GitHub Pages no la publique.
+Como el sitio usa .nojekyll, esta carpeta se publica igual; robots.txt la excluye de Google.
 """
 import html
 import json
