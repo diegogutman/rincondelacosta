@@ -467,3 +467,11 @@ ul.thumbs button { width: 100%; }
 
 .pesca-cta { display: flex; flex-wrap: wrap; gap: .8rem; }
 .nav nav a[aria-current="page"] { color: var(--sea); font-weight: 700; }
+
+/* ===== Ajustes de alineación: guía y "otros departamentos" ===== */
+.alt .distances li { background: var(--white); }
+.otros li { display: flex; }
+.otro { align-items: stretch; width: 100%; }
+.otro img { height: auto; min-height: 140px; align-self: stretch; }
+.otro span { align-content: center; }
+.consejos { margin-top: 1.5rem; }
