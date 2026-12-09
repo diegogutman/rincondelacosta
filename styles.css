@@ -490,3 +490,22 @@ ul.thumbs button { width: 100%; }
 .footer a:not(.xlink):not(.btn):not(.footer-wa) { text-decoration: underline; }
 .form .row { align-items: end; }
 .form input:not([type="checkbox"]), .form select { min-height: 2.75rem; box-sizing: border-box; }
+
+
+/* ===== Menú: hamburguesa en celular ===== */
+.nav-right { display: flex; align-items: center; gap: 1.5rem; }
+.burger { display: none; }
+@media (max-width: 760px) {
+  .nav-right { gap: .6rem; }
+  .burger { display: inline-flex; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 10px; background: none; border: 0; border-radius: 8px; cursor: pointer; }
+  .burger span { display: block; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .2s, opacity .2s; }
+  .burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .nav nav { position: absolute; top: 100%; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; background: var(--white); padding: .3rem 4% 1rem; box-shadow: 0 14px 28px rgba(14,60,80,.12); border-bottom: 1px solid #eef2f3; }
+  .nav nav.abierto { display: flex; }
+  .nav nav a:not(.btn) { display: block; padding: .95rem 0; border-bottom: 1px solid #eef2f3; color: var(--ink); font-weight: 600; }
+  .nav nav a:last-child { border-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .burger span { transition: none; } }
+@media (forced-colors: active) { .burger span { background: CanvasText; } }

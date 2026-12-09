@@ -6,6 +6,25 @@ const waLink = (text) =>
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
+// ===== Menú hamburguesa (celular) =====
+const burger = document.querySelector(".burger");
+const menu = document.getElementById("menu-principal");
+if (burger && menu) {
+  const abrirMenu = (abrir) => {
+    menu.classList.toggle("abierto", abrir);
+    burger.setAttribute("aria-expanded", String(abrir));
+    burger.setAttribute("aria-label", abrir ? "Cerrar menú" : "Abrir menú");
+  };
+  burger.addEventListener("click", () => abrirMenu(!menu.classList.contains("abierto")));
+  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => abrirMenu(false)));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.classList.contains("abierto")) { abrirMenu(false); burger.focus(); }
+  });
+  document.addEventListener("click", (e) => {
+    if (menu.classList.contains("abierto") && !e.target.closest(".nav")) abrirMenu(false);
+  });
+}
+
 const saludo = "Hola! Quería consultar por los departamentos en Santa Clara del Mar.";
 document.querySelectorAll("#wa-float, .js-wa").forEach((a) => (a.href = waLink(saludo)));
 
