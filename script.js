@@ -261,3 +261,60 @@ lb.addEventListener("touchend", (e) => {
   if (Math.abs(dx) > 40) mostrar(idx + (dx < 0 ? 1 : -1));
   toqueX = null;
 });
+
+// ---------- Paseo al mar: unas ojotas caminan las 10 cuadras mientras bajás ----------
+(() => {
+  const wa = document.getElementById("wa-float");
+  if (!wa) return;
+  const ojota = (x, cls) =>
+    `<g class="${cls}" transform="translate(${x} 0)"><ellipse cx="6" cy="11" rx="5" ry="10" class="suela"/><path d="M6 6.5L2.2 10.5M6 6.5l3.8 4" class="tira"/><circle cx="6" cy="6.3" r="1.2" class="tira-p"/></g>`;
+  const paseo = document.createElement("div");
+  paseo.className = "paseo";
+  paseo.setAttribute("aria-hidden", "true");
+  paseo.innerHTML =
+    `<svg class="paseo-casa" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>` +
+    `<div class="paseo-camino">${"<i></i>".repeat(11)}</div>` +
+    `<div class="paseo-pies"><svg viewBox="0 0 26 26">${ojota(0, "pie-i")}${ojota(14, "pie-d")}</svg><span class="paseo-cartel">Salís de casa</span></div>` +
+    `<svg class="paseo-mar" viewBox="0 0 36 14"><path d="M0 7c3-4 6-4 9 0s6 4 9 0 6-4 9 0 6 4 9 0v7H0z"/></svg>`;
+  document.body.appendChild(paseo);
+  paseo.querySelectorAll(".paseo-camino i").forEach((t, i) => (t.style.top = i * 10 + "%"));
+
+  const tip = document.createElement("span");
+  tip.className = "wa-tip";
+  tip.setAttribute("aria-hidden", "true");
+  tip.textContent = "¡Llegaste a la playa! Consultá tu fecha";
+  const gotas = document.createElement("span");
+  gotas.className = "gotas";
+  gotas.setAttribute("aria-hidden", "true");
+  gotas.innerHTML = [-70, -40, -12, 15, 45, 75].map((a) => `<i style="--a:${a}deg"></i>`).join("");
+  wa.append(tip, gotas);
+
+  const pies = paseo.querySelector(".paseo-pies");
+  const cartel = paseo.querySelector(".paseo-cartel");
+  const camino = paseo.querySelector(".paseo-camino");
+  let ticking = false, llego = false, ultimoPaso = 0, quieto;
+  const draw = () => {
+    ticking = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    const largo = camino.offsetHeight - pies.offsetHeight;
+    pies.style.transform = `translate(-50%, ${Math.max(0, p * largo)}px)`;
+    if (Math.abs(scrollY - ultimoPaso) > 45) { pies.classList.toggle("paso"); ultimoPaso = scrollY; }
+    const cuadra = Math.min(10, Math.round(p * 10));
+    cartel.textContent = cuadra === 0 ? "Salís de casa" : cuadra === 10 ? "¡El mar!" : `Cuadra ${cuadra} de 10`;
+    paseo.classList.add("andando");
+    clearTimeout(quieto);
+    quieto = setTimeout(() => paseo.classList.remove("andando"), 1200);
+    const ahora = p >= 0.985;
+    if (ahora !== llego) {
+      llego = ahora;
+      paseo.classList.toggle("llego", llego);
+      wa.classList.toggle("mojado", llego);
+    }
+  };
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(draw); } };
+  addEventListener("scroll", req, { passive: true });
+  addEventListener("resize", req);
+  draw();
+  paseo.classList.remove("andando");
+})();
