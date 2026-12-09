@@ -554,3 +554,30 @@ ul.thumbs button { width: 100%; }
 .paseo-pies { width: 30px; height: 30px; }
 .paseo-mar { filter: drop-shadow(0 0 1px rgba(255,255,255,.9)); }
 @media (max-width: 640px) { .paseo-casa { width: 28px; height: 28px; margin-left: -14px; padding: 4px; } .paseo-pies { width: 24px; height: 24px; } }
+
+/* ---------- Llavero: versión discreta del paseo para celular ---------- */
+.llavero { display: none; position: fixed; z-index: 21; top: 70px; right: 48px; width: 2px; height: 10px; background: rgba(10,79,102,.45); box-shadow: 0 0 0 .5px rgba(255,255,255,.7); pointer-events: none; transition: height .3s cubic-bezier(.3,1.5,.5,1); }
+.llave { position: absolute; left: 50%; top: 100%; width: 14px; height: 30px; margin: -2px 0 0 -7px; overflow: visible; fill: none; stroke: #b07d1e; stroke-width: 2.4; stroke-linecap: round; filter: drop-shadow(0 1px 2px rgba(0,0,0,.3)); transform-origin: 50% 0; }
+.llave circle { fill: #f1c95b; }
+.t-llave { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .llave { animation: balanceo 3s ease-in-out infinite; }
+  .llavero.llego .llave { animation: girar .6s ease-in-out .3s 1 forwards; }
+}
+.llavero.llego .llave { animation-name: girar; }
+@keyframes balanceo { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+@keyframes girar { 0% { transform: none; opacity: 1; } 60% { transform: rotateY(180deg); opacity: 1; } 100% { transform: rotateY(180deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .llavero.llego .llave { animation: none; opacity: 0; } }
+@media (max-width: 640px) {
+  .paseo { display: none; }
+  .llavero { display: block; }
+  .t-mar { display: none; }
+  .t-llave { display: inline; }
+  .wa-float.mojado .gotas { display: none; }
+  .wa-float.mojado::before { border-color: #f1c95b; }
+  .wa-tip { font-size: .85rem; padding: .5rem .8rem; }
+}
+@media print, (forced-colors: active) { .llavero { display: none; } }
+/* clavito del que cuelga la llave */
+.llavero::before { content: ""; position: absolute; left: 50%; top: -6px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 12%, #c3ccd1 30%, #7d8a91 75%, #5c676d); box-shadow: 0 1.5px 2px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.6); }
+.llavero { right: 24px; }
