@@ -124,13 +124,13 @@
       "name": "¿Cómo reservo la pesca y el alojamiento?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Se consultan por separado: la excursión en pescaelmariscal.com y el departamento por WhatsApp desde rincondelacosta.com."
+        "text": "Son servicios independientes: el alojamiento es de Rincón de la Costa y la excursión, de El Mariscal. Podés consultar las dos cosas en un mismo mensaje con el formulario de esta página, pero cada una se reserva y se confirma por separado. También podés consultar la excursión directamente en pescaelmariscal.com."
       }
     }
   ]
 }
   </script>
-  <link rel="stylesheet" href="/styles.css?v=20261209i">
+  <link rel="stylesheet" href="/styles.css?v=20261209l">
 </head>
 <body>
   <!-- Página generada por _herramientas/generar_deptos.py: no editar a mano -->
@@ -243,7 +243,7 @@
         </details>
         <details>
           <summary>¿Cómo reservo la pesca y el alojamiento?</summary>
-          <p>Se consultan por separado: la excursión en pescaelmariscal.com y el departamento por WhatsApp desde rincondelacosta.com.</p>
+          <p>Son servicios independientes: el alojamiento es de Rincón de la Costa y la excursión, de El Mariscal. Podés consultar las dos cosas en un mismo mensaje con el formulario de esta página, pero cada una se reserva y se confirma por separado. También podés consultar la excursión directamente en pescaelmariscal.com.</p>
         </details>
       </div>
     </div>
@@ -252,8 +252,8 @@
   <section id="contacto" class="section contact">
     <div class="wrap contact-inner">
       <div>
-        <h2>Consultá disponibilidad</h2>
-        <p class="section-lead">Completá tus datos y te respondemos por WhatsApp.</p>
+        <h2>Consultá alojamiento y pesca</h2>
+        <p class="section-lead">Elegí qué querés consultar y te respondemos por WhatsApp con todo junto.</p>
         <div class="horarios">
           <div><span>Ingreso</span><strong>14 hs</strong></div>
           <div><span>Egreso</span><strong>10 hs</strong></div>
@@ -262,14 +262,23 @@
       </div>
       <form id="consulta" class="form" aria-describedby="form-ayuda" novalidate>
         <p id="form-ayuda" class="form-help">Los campos marcados con <span aria-hidden="true">*</span><span class="sr-only">asterisco</span> son obligatorios. Al enviar se abre WhatsApp con tu consulta lista para mandar.</p>
-        <label>Nombre <span class="req" aria-hidden="true">*</span>
+        <label><span class="lbl">Nombre <span class="req" aria-hidden="true">*</span></span>
           <input name="nombre" required autocomplete="name" placeholder="Tu nombre">
         </label>
+        <fieldset class="form-que">
+          <legend>¿Qué querés consultar? <span class="req" aria-hidden="true">*</span></legend>
+          <label class="check"><input type="checkbox" name="quiere_aloja" checked aria-controls="bloque-aloja"> Alojamiento</label>
+          <label class="check"><input type="checkbox" name="quiere_pesca" checked aria-controls="bloque-pesca"> Excursión de pesca embarcada</label>
+          <p class="form-help">Son servicios independientes: los consultás en un mismo mensaje y cada uno se confirma por separado.</p>
+          <p id="err-que" class="form-error" aria-live="polite"></p>
+        </fieldset>
+        <fieldset class="form-bloque" id="bloque-aloja">
+          <legend>Alojamiento</legend>
         <div class="row">
-          <label>Llegada <span class="req" aria-hidden="true">*</span> <small>(ingreso 14 hs)</small>
+          <label><span class="lbl">Llegada <span class="req" aria-hidden="true">*</span> <small>(ingreso 14 hs)</small></span>
             <input type="date" name="desde" required aria-describedby="err-fechas">
           </label>
-          <label>Salida <span class="req" aria-hidden="true">*</span> <small>(egreso 10 hs)</small>
+          <label><span class="lbl">Salida <span class="req" aria-hidden="true">*</span> <small>(egreso 10 hs)</small></span>
             <input type="date" name="hasta" required aria-describedby="err-fechas">
           </label>
         </div>
@@ -286,6 +295,26 @@
             <select name="personas"></select>
           </label>
         </div>
+        </fieldset>
+        <fieldset class="form-bloque" id="bloque-pesca">
+          <legend>Excursión de pesca</legend>
+          <div class="row">
+            <label><span class="lbl">Día preferido <small>(opcional)</small></span>
+              <input type="date" name="dia_pesca" aria-describedby="ayuda-dia-pesca">
+            </label>
+            <label>Pescadores
+              <select name="pescadores"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select>
+            </label>
+          </div>
+          <p id="ayuda-dia-pesca" class="form-help">Las salidas son a primera hora y dependen del mar. Si no sabés el día, lo coordinamos.</p>
+          <label>Duración
+            <select name="duracion">
+              <option>A definir</option>
+              <option>4 horas</option>
+              <option>6 horas</option>
+            </select>
+          </label>
+        </fieldset>
         <label>Teléfono (opcional)
           <input type="tel" name="telefono" autocomplete="tel" inputmode="tel" placeholder="Ej: 11 2345 6789">
         </label>
@@ -326,6 +355,6 @@
     <button type="button" class="lb-next" aria-label="Foto siguiente"><span aria-hidden="true">›</span></button>
   </div>
 
-  <script src="/script.js?v=20261209i"></script>
+  <script src="/script.js?v=20261209l"></script>
 </body>
 </html>

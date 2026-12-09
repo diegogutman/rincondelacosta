@@ -475,3 +475,18 @@ ul.thumbs button { width: 100%; }
 .otro img { height: auto; min-height: 140px; align-self: stretch; }
 .otro span { align-content: center; }
 .consejos { margin-top: 1.5rem; }
+
+/* Formulario de la guía: alojamiento y/o pesca */
+.form fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 1rem; }
+.form fieldset[hidden] { display: none; }
+.form legend { font-weight: 700; font-size: 1rem; color: var(--sea-dark); margin-bottom: .2rem; padding: 0; }
+.form .form-que { gap: .5rem; background: #e6f2f5; border-radius: 10px; padding: 1rem; }
+.form .form-bloque { border-top: 1px solid #dde7ea; padding-top: 1rem; }
+.form label.check { display: flex; align-items: center; gap: .6rem; font-weight: 600; font-size: .95rem; cursor: pointer; }
+.form label.check input { width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--sea); }
+
+.form .lbl { display: block; }
+.form .lbl small { font-weight: 400; color: var(--muted); }
+.footer a:not(.xlink):not(.btn):not(.footer-wa) { text-decoration: underline; }
+.form .row { align-items: end; }
+.form input:not([type="checkbox"]), .form select { min-height: 2.75rem; box-sizing: border-box; }

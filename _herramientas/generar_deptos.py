@@ -266,8 +266,51 @@ FAQ_GUIA = [
     ("¿Puedo cocinar lo que pesco?",
      "Lo que se pesca en la excursión vuelve con vos, y los departamentos de Rincón de la Costa tienen patio con parrilla y cocina equipada."),
     ("¿Cómo reservo la pesca y el alojamiento?",
-     "Se consultan por separado: la excursión en pescaelmariscal.com y el departamento por WhatsApp desde rincondelacosta.com."),
+     "Son servicios independientes: el alojamiento es de Rincón de la Costa y la excursión, de El Mariscal. Podés consultar las dos cosas en un mismo mensaje con el formulario de esta página, pero cada una se reserva y se confirma por separado. También podés consultar la excursión directamente en pescaelmariscal.com."),
 ]
+
+
+def form_guia(contacto):
+    """Adapta el formulario compartido: permite pedir alojamiento, pesca o ambos en un mismo mensaje."""
+    f = contacto
+    f = f.replace("<h2>Consultá disponibilidad</h2>", "<h2>Consultá alojamiento y pesca</h2>")
+    f = f.replace("Completá tus datos y te respondemos por WhatsApp.",
+                  "Elegí qué querés consultar y te respondemos por WhatsApp con todo junto.")
+    m = re.search(r'(\n\s*<div class="row">\s*<label>(?:<span class="lbl">)?Llegada.*?<select name="personas"></select>\s*</label>\s*</div>)', f, re.S)
+    if not m:
+        raise SystemExit("No encontré los campos de alojamiento en el formulario")
+    aloja = m.group(1)
+    nuevo = f'''
+        <fieldset class="form-que">
+          <legend>¿Qué querés consultar? <span class="req" aria-hidden="true">*</span></legend>
+          <label class="check"><input type="checkbox" name="quiere_aloja" checked aria-controls="bloque-aloja"> Alojamiento</label>
+          <label class="check"><input type="checkbox" name="quiere_pesca" checked aria-controls="bloque-pesca"> Excursión de pesca embarcada</label>
+          <p class="form-help">Son servicios independientes: los consultás en un mismo mensaje y cada uno se confirma por separado.</p>
+          <p id="err-que" class="form-error" aria-live="polite"></p>
+        </fieldset>
+        <fieldset class="form-bloque" id="bloque-aloja">
+          <legend>Alojamiento</legend>{aloja}
+        </fieldset>
+        <fieldset class="form-bloque" id="bloque-pesca">
+          <legend>Excursión de pesca</legend>
+          <div class="row">
+            <label><span class="lbl">Día preferido <small>(opcional)</small></span>
+              <input type="date" name="dia_pesca" aria-describedby="ayuda-dia-pesca">
+            </label>
+            <label>Pescadores
+              <select name="pescadores">{"".join(f'<option value="{i}">{i}</option>' for i in range(1, 9))}</select>
+            </label>
+          </div>
+          <p id="ayuda-dia-pesca" class="form-help">Las salidas son a primera hora y dependen del mar. Si no sabés el día, lo coordinamos.</p>
+          <label>Duración
+            <select name="duracion">
+              <option>A definir</option>
+              <option>4 horas</option>
+              <option>6 horas</option>
+            </select>
+          </label>
+        </fieldset>'''
+    return f.replace(aloja, nuevo)
 
 
 def pagina_guia():
@@ -416,7 +459,7 @@ def pagina_guia():
     </div>
   </section>
 
-  {contacto}
+  {form_guia(contacto)}
 
   </main>
 

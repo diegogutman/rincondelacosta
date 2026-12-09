@@ -54,32 +54,95 @@ function validarFechas() {
 
 const fmt = (iso) => iso.split("-").reverse().join("/");
 
+// ===== Guía de pesca y alojamiento: elegir qué consultar =====
+const quiereAloja = form.elements.quiere_aloja; // solo existen en /pesca-y-alojamiento/
+const quierePesca = form.elements.quiere_pesca;
+const errQue = document.getElementById("err-que");
+if (quiereAloja && quierePesca) {
+  const bloques = () => {
+    document.getElementById("bloque-aloja").hidden = !quiereAloja.checked;
+    document.getElementById("bloque-pesca").hidden = !quierePesca.checked;
+    if (quiereAloja.checked || quierePesca.checked) errQue.textContent = "";
+  };
+  [quiereAloja, quierePesca].forEach((c) => c.addEventListener("change", bloques));
+  bloques();
+
+  // Los pescadores arrancan igual a las personas del alojamiento (máximo 8), hasta que se cambien a mano
+  let pescadoresTocado = false;
+  const sincronizarPescadores = () => {
+    if (!pescadoresTocado) form.pescadores.value = Math.min(Number(form.personas.value) || 1, 8);
+  };
+  form.pescadores.addEventListener("change", () => (pescadoresTocado = true));
+  form.personas.addEventListener("change", sincronizarPescadores);
+  form.capacidad.addEventListener("change", sincronizarPescadores);
+  sincronizarPescadores();
+
+  // El día de pesca, si hay estadía, dentro de las fechas elegidas
+  form.dia_pesca.min = hoy;
+  const rangoPesca = () => {
+    form.dia_pesca.min = form.desde.value || hoy;
+    form.dia_pesca.max = form.hasta.value || "";
+  };
+  form.desde.addEventListener("change", rangoPesca);
+  form.hasta.addEventListener("change", rangoPesca);
+}
+
 form.addEventListener("submit", (e) => {
   e.preventDefault();
   const d = form.elements;
   estado.textContent = "";
+  const conAloja = !quiereAloja || quiereAloja.checked;
+  const conPesca = !!quierePesca?.checked;
+
+  const fallar = (texto, foco) => {
+    estado.textContent = texto;
+    estado.classList.add("error");
+    foco.focus();
+  };
+  if (quiereAloja && !conAloja && !conPesca) {
+    errQue.textContent = "Elegí alojamiento, pesca o las dos cosas.";
+    return fallar("Elegí qué querés consultar: alojamiento, pesca o las dos cosas.", quiereAloja);
+  }
 
   // Validación accesible: marcar campos, anunciar y llevar el foco al primero con error
-  const requeridos = [d.nombre, d.desde, d.hasta];
+  const requeridos = conAloja ? [d.nombre, d.desde, d.hasta] : [d.nombre];
+  if (!conAloja) [d.desde, d.hasta].forEach((el) => el.removeAttribute("aria-invalid"));
   requeridos.forEach((el) => el.setAttribute("aria-invalid", el.value.trim() ? "false" : "true"));
-  const fechasOk = validarFechas();
+  const fechasOk = conAloja ? validarFechas() : true;
   const primero = requeridos.find((el) => !el.value.trim()) || (!fechasOk && d.hasta);
   if (primero) {
-    estado.textContent = !fechasOk && primero === d.hasta
-      ? "Revisá las fechas: la salida tiene que ser posterior a la llegada."
-      : "Faltan completar campos obligatorios: nombre, llegada y salida.";
-    estado.classList.add("error");
-    primero.focus();
-    return;
+    return fallar(
+      !fechasOk && primero === d.hasta
+        ? "Revisá las fechas: la salida tiene que ser posterior a la llegada."
+        : conAloja
+          ? "Faltan completar campos obligatorios: nombre, llegada y salida."
+          : "Falta completar tu nombre.",
+      primero
+    );
   }
   estado.classList.remove("error");
-  let msg =
-    `Hola! Soy ${d.nombre.value.trim()}. Quería consultar disponibilidad:\n` +
-    `• Departamento para ${d.capacidad.value} personas\n` +
-    `• Somos ${d.personas.value} ${d.personas.value === "1" ? "persona" : "personas"}\n` +
-    `• Llegada: ${fmt(d.desde.value)}\n` +
-    `• Salida: ${fmt(d.hasta.value)}`;
-  if (d.telefono.value.trim()) msg += `\n• Teléfono: ${d.telefono.value.trim()}`;
+
+  const quien = `Hola! Soy ${d.nombre.value.trim()}.`;
+  let msg;
+  if (conAloja && conPesca) msg = `${quien} Quería consultar por alojamiento y por una excursión de pesca embarcada:\n\n🏠 Alojamiento\n`;
+  else if (conPesca) msg = `${quien} Quería consultar por una excursión de pesca embarcada:\n`;
+  else msg = `${quien} Quería consultar disponibilidad:\n`;
+
+  if (conAloja) {
+    msg +=
+      `• Departamento para ${d.capacidad.value} personas\n` +
+      `• Somos ${d.personas.value} ${d.personas.value === "1" ? "persona" : "personas"}\n` +
+      `• Llegada: ${fmt(d.desde.value)}\n` +
+      `• Salida: ${fmt(d.hasta.value)}`;
+  }
+  if (conPesca) {
+    if (conAloja) msg += "\n\n🎣 Pesca embarcada\n";
+    msg +=
+      `• Pescadores: ${d.pescadores.value}\n` +
+      `• Día preferido: ${d.dia_pesca.value ? fmt(d.dia_pesca.value) : "a coordinar"}\n` +
+      `• Duración: ${d.duracion.value.toLowerCase()}`;
+  }
+  if (d.telefono.value.trim()) msg += `\n\n• Teléfono: ${d.telefono.value.trim()}`;
   if (d.mensaje.value.trim()) msg += `\n\n${d.mensaje.value.trim()}`;
   window.open(waLink(msg), "_blank", "noopener");
   estado.textContent = "Listo: abrimos WhatsApp en una pestaña nueva con tu consulta. Solo falta tocar Enviar.";
