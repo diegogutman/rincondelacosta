@@ -600,3 +600,7 @@ ul.thumbs button { width: 100%; }
 .copiado { font-size: .8rem; font-weight: 700; color: #bff0d2; }
 .wa-numero-pie { justify-content: center; margin: .2rem 0; font-size: .9rem; }
 .wa-numero-pie .num { font-size: .95rem; }
+
+/* Celular: margen bajo el pie para que el cartel del botón de WhatsApp no tape los enlaces */
+@media (max-width: 640px) { .footer { padding-bottom: 7rem; } }
+@media (max-width: 640px) { .footer p { padding: 0 1.4rem; } }
