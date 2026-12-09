@@ -51,7 +51,7 @@ GALERIAS = {
 # ---- Datos de cada tarjeta desde index.html ----
 DATOS = {}
 for n in DEPTOS:
-    card = tomar(rf'<article class="card" data-depto="{n}">.*?</article>')
+    card = tomar(rf'<article class="card[^"]*" data-depto="{n}">.*?</article>')
     DATOS[n] = {
         "desc": limpio(tomar(r'<p class="card-desc">.*?</p>', card)),
         "dist": tomar(r'<ul class="dist".*?</ul>', card),

@@ -147,49 +147,6 @@ const cerrar = () => {
   ultimoFoco?.focus();
 };
 
-// ===== Tarjetas: dar vuelta, seleccionar y galería en el dorso =====
-const tarjetas = document.querySelectorAll(".card[data-depto]");
-
-const voltear = (card, mostrarDorso) => {
-  tarjetas.forEach((c) => {
-    const activa = c === card && mostrarDorso;
-    c.classList.toggle("volteada", activa);
-    c.classList.toggle("seleccionada", activa);
-    c.querySelector(".card-back").inert = !activa;
-    c.querySelector(".card-front").inert = activa;
-    c.querySelector(".js-ver-fotos").setAttribute("aria-expanded", activa);
-  });
-  if (mostrarDorso) card.querySelector(".thumbs button")?.focus({ preventScroll: true });
-};
-
-tarjetas.forEach((card) => {
-  const n = card.dataset.depto;
-  const thumbs = card.querySelector(".thumbs");
-  const total = GALERIAS[n].length;
-  GALERIAS[n].forEach(([archivo, texto], i) => {
-    const li = document.createElement("li");
-    const b = document.createElement("button");
-    b.type = "button";
-    b.setAttribute("aria-label", `Ampliar foto ${i + 1} de ${total}: ${texto}`);
-    b.innerHTML = `<img src="/img/${archivo}" alt="${texto} del departamento para ${n} personas en Santa Clara del Mar" loading="lazy">`;
-    b.addEventListener("click", () => abrir(n, i));
-    li.appendChild(b);
-    thumbs.appendChild(li);
-  });
-
-  const frente = card.querySelector(".card-front");
-  const verFotos = card.querySelector(".js-ver-fotos");
-  // El control accesible es el botón de la foto; con el mouse también se puede tocar cualquier parte del frente
-  frente.addEventListener("click", (e) => {
-    if (e.target.closest("a")) return; // el botón Consultar no da vuelta la tarjeta
-    voltear(card, true);
-  });
-  card.querySelector(".btn-volver").addEventListener("click", () => {
-    voltear(card, false);
-    verFotos.focus({ preventScroll: true });
-  });
-});
-voltear(null, false);
 
 // ===== Página de cada departamento: galería grande =====
 document.querySelectorAll(".galeria[data-depto]").forEach((galeria) =>

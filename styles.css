@@ -438,3 +438,23 @@ ul.thumbs button { width: 100%; }
 .otro strong { color: var(--sea-dark); font-size: 1.05rem; }
 .otro:hover strong { text-decoration: underline; }
 @media (max-width: 900px) { .depto-detalle { grid-template-columns: 1fr; } }
+
+.card-titulo { color: inherit; text-decoration: none; }
+.card-titulo:hover { color: var(--sea); text-decoration: underline; }
+.card-mas { font-size: 1rem; }
+.back-mas { display: block; text-align: center; font-size: .95rem; }
+.footer-deptos a { color: var(--white); text-decoration: underline; }
+
+
+/* ===== Tarjetas simples de la home: llevan a la página de cada departamento ===== */
+.card.card-simple { position: relative; overflow: hidden; background: var(--white); box-shadow: var(--shadow); border-radius: var(--radius); display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+.card.card-simple:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(14,60,80,.2); }
+.card-simple .card-img { cursor: pointer; }
+.card-simple:hover .card-img img { transform: scale(1.05); }
+.card-simple .card-titulo::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.card-simple .card-titulo:focus-visible { outline: none; }
+.card-simple:has(.card-titulo:focus-visible) { outline: 3px solid #f0a83a; outline-offset: 3px; }
+.card-actions { display: grid; grid-template-columns: 1fr; gap: .6rem; margin-top: auto; }
+.card-actions .btn { text-align: center; padding: .7rem 1rem; }
+.card-actions .btn-outline { position: relative; z-index: 2; }
+@media (prefers-reduced-motion: reduce) { .card.card-simple:hover, .card-simple:hover .card-img img { transform: none; } }
