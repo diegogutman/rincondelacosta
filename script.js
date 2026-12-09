@@ -121,11 +121,11 @@ const mostrar = (i) => {
   const fotos = actual.fotos;
   idx = (i + fotos.length) % fotos.length;
   const [archivo, texto] = fotos[idx];
-  lbImg.src = `img/${archivo}`;
+  lbImg.src = `/img/${archivo}`;
   lbImg.alt = `${texto} · Departamento para ${actual.n} personas`;
   lbCap.textContent = `Depto. para ${actual.n} · ${texto} (${idx + 1}/${fotos.length})`;
   // precargar la siguiente
-  new Image().src = `img/${fotos[(idx + 1) % fotos.length][0]}`;
+  new Image().src = `/img/${fotos[(idx + 1) % fotos.length][0]}`;
 };
 
 const fondo = () => document.querySelectorAll("body > :not(#lightbox):not(script)");
@@ -171,7 +171,7 @@ tarjetas.forEach((card) => {
     const b = document.createElement("button");
     b.type = "button";
     b.setAttribute("aria-label", `Ampliar foto ${i + 1} de ${total}: ${texto}`);
-    b.innerHTML = `<img src="img/${archivo}" alt="${texto} del departamento para ${n} personas en Santa Clara del Mar" loading="lazy">`;
+    b.innerHTML = `<img src="/img/${archivo}" alt="${texto} del departamento para ${n} personas en Santa Clara del Mar" loading="lazy">`;
     b.addEventListener("click", () => abrir(n, i));
     li.appendChild(b);
     thumbs.appendChild(li);
@@ -190,6 +190,13 @@ tarjetas.forEach((card) => {
   });
 });
 voltear(null, false);
+
+// ===== Página de cada departamento: galería grande =====
+document.querySelectorAll(".galeria[data-depto]").forEach((galeria) =>
+  galeria.querySelectorAll("[data-foto]").forEach((b) =>
+    b.addEventListener("click", () => abrir(galeria.dataset.depto, Number(b.dataset.foto)))
+  )
+);
 lb.querySelector(".lb-close").addEventListener("click", cerrar);
 lb.querySelector(".lb-prev").addEventListener("click", () => mostrar(idx - 1));
 lb.querySelector(".lb-next").addEventListener("click", () => mostrar(idx + 1));

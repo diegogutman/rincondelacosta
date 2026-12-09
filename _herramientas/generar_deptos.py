@@ -1,0 +1,251 @@
+#!/usr/bin/env python3
+"""Genera las páginas de cada departamento (/departamento-N-personas/).
+
+Fuente única de datos:
+  - index.html: título, descripción, distribución y comodidades de cada tarjeta;
+    encabezado, contacto, pie, botón de WhatsApp y visor de fotos.
+  - script.js: GALERIAS (fotos y descripción de cada una).
+  - TEXTOS (abajo): texto propio de cada página, para ampliar más adelante.
+
+Uso: python3 _herramientas/generar_deptos.py   (desde la raíz del repo)
+La carpeta empieza con "_" para que GitHub Pages no la publique.
+"""
+import html
+import json
+import re
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+SITIO = "https://rincondelacosta.com"
+DEPTOS = ["2", "4", "6"]
+
+# Texto propio de cada página. Ampliar con datos reales de cada departamento.
+TEXTOS = {
+    "2": "Un departamento cómodo para dos, pensado para descansar después de la playa: cama matrimonial, cocina con heladera y horno, mesa de comedor y baño con ducha. Tiene acceso al patio con parrilla, ideal para un asado al aire libre.",
+    "4": "Un departamento para familias o grupos chicos, con dormitorio con cama matrimonial y cucheta, cocina comedor equipada, TV en el dormitorio y baño con ducha. Tiene acceso al patio con parrilla.",
+    "6": "El más amplio, en dos niveles: en el entrepiso hay una cama matrimonial y una cama de una plaza, y en planta baja una cucheta y otra cama. Tiene cocina comedor con mesa para todos y baño con ducha, y acceso al patio con parrilla.",
+}
+
+index = (RAIZ / "index.html").read_text(encoding="utf-8")
+script = (RAIZ / "script.js").read_text(encoding="utf-8")
+
+
+def tomar(patron, texto=index):
+    m = re.search(patron, texto, re.S)
+    if not m:
+        raise SystemExit(f"No encontré en index.html: {patron[:60]}")
+    return m.group(0)
+
+
+def limpio(fragmento):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", fragmento)).strip()
+
+
+# ---- Galerías desde script.js ----
+bloque = tomar(r"const GALERIAS = \{.*?\n\};", script)
+GALERIAS = {
+    n: re.findall(r'\["([^"]+)",\s*"([^"]+)"\]', cuerpo)
+    for n, cuerpo in re.findall(r"(\d+): \[(.*?)\n  \]", bloque, re.S)
+}
+
+# ---- Datos de cada tarjeta desde index.html ----
+DATOS = {}
+for n in DEPTOS:
+    card = tomar(rf'<article class="card" data-depto="{n}">.*?</article>')
+    DATOS[n] = {
+        "desc": limpio(tomar(r'<p class="card-desc">.*?</p>', card)),
+        "dist": tomar(r'<ul class="dist".*?</ul>', card),
+        "chips": re.findall(r"<li>([^<]+)</li>", tomar(r'<ul class="chips".*?</ul>', card)),
+    }
+
+# ---- Bloques compartidos ----
+encabezado = tomar(r'<header class="nav">.*?</header>')
+encabezado = re.sub(r'href="#(departamentos|comodidades|ubicacion)"', r'href="/#\1"', encabezado)
+contacto = tomar(r'<section id="contacto".*?</section>')
+pie = tomar(r'<footer class="footer">.*?</footer>')
+flotante = tomar(r'<a class="wa-float".*?</a>')
+visor = tomar(r'<div class="lightbox".*?</figure>.*?</div>')
+version = re.search(r'script\.js\?v=([\w-]+)', index).group(1)
+css_version = re.search(r'styles\.css\?v=([\w-]+)', index).group(1)
+
+
+def url(n):
+    return f"/departamento-{n}-personas/"
+
+
+def pagina(n):
+    d, fotos = DATOS[n], GALERIAS[n]
+    nombre = f"Departamento para {n} personas"
+    titulo = f"{nombre} en Santa Clara del Mar | Rincón de la Costa"
+    descripcion = f"{nombre} en alquiler temporario en Santa Clara del Mar, a 10 cuadras del mar. {d['desc']} Wifi, cable y patio con parrilla."
+    canonica = SITIO + url(n)
+    portada = f"{SITIO}/img/{fotos[0][0]}"
+
+    datos_ld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "Apartment",
+            "@id": canonica + "#departamento",
+            "name": f"{nombre} · Rincón de la Costa",
+            "description": f"{nombre} en alquiler temporario en Santa Clara del Mar. {TEXTOS[n]}",
+            "url": canonica,
+            "image": [f"{SITIO}/img/{a}" for a, _ in fotos],
+            "occupancy": {"@type": "QuantitativeValue", "maxValue": int(n)},
+            "amenityFeature": [
+                {"@type": "LocationFeatureSpecification", "name": c, "value": True} for c in d["chips"]
+            ],
+            "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Santa Clara del Mar",
+                "addressRegion": "Buenos Aires",
+                "postalCode": "7609",
+                "addressCountry": "AR",
+            },
+            "geo": {"@type": "GeoCoordinates", "latitude": -37.825866, "longitude": -57.51199},
+            "containedInPlace": {"@id": SITIO + "/#alojamiento"},
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Inicio", "item": SITIO + "/"},
+                {"@type": "ListItem", "position": 2, "name": nombre, "item": canonica},
+            ],
+        },
+    ]
+    ld = "\n".join(
+        f'  <script type="application/ld+json">\n{json.dumps(x, ensure_ascii=False, indent=2)}\n  </script>'
+        for x in datos_ld
+    )
+
+    galeria = "\n".join(
+        f'        <li><button type="button" data-foto="{i}" aria-label="Ampliar foto {i + 1} de {len(fotos)}: {html.escape(t)}">'
+        f'<img src="/img/{a}" alt="{html.escape(t)} del departamento para {n} personas en Santa Clara del Mar" '
+        f'width="960" height="1280" loading="{"eager" if i < 2 else "lazy"}"></button></li>'
+        for i, (a, t) in enumerate(fotos)
+    )
+    chips = "".join(f"<li>{html.escape(c)}</li>" for c in d["chips"])
+    otros = "\n".join(
+        f'''        <li><a class="otro" href="{url(m)}">
+          <img src="/img/{GALERIAS[m][0][0]}" alt="" width="960" height="1280" loading="lazy">
+          <span><strong>Departamento para {m} personas</strong>{html.escape(DATOS[m]["desc"])}</span>
+        </a></li>'''
+        for m in DEPTOS if m != n
+    )
+    form = contacto.replace(f'<option value="{n}">', f'<option value="{n}" selected>')
+
+    return f"""<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{titulo}</title>
+  <meta name="description" content="{html.escape(descripcion)}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0e6e8c">
+  <link rel="canonical" href="{canonica}">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="Rincón de la Costa">
+  <meta property="og:title" content="{titulo}">
+  <meta property="og:description" content="{html.escape(descripcion)}">
+  <meta property="og:url" content="{canonica}">
+  <meta property="og:image" content="{portada}">
+  <meta property="og:image:alt" content="{html.escape(fotos[0][1])} del departamento para {n} personas">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+{ld}
+  <link rel="stylesheet" href="/styles.css?v={css_version}">
+</head>
+<body>
+  <!-- Página generada por _herramientas/generar_deptos.py: no editar a mano -->
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  {encabezado}
+
+  <main id="contenido" tabindex="-1">
+
+  <section class="section depto-head">
+    <div class="wrap">
+      <nav class="migas" aria-label="Ruta de navegación">
+        <ol>
+          <li><a href="/">Inicio</a></li>
+          <li><a href="/#departamentos">Departamentos</a></li>
+          <li aria-current="page">Para {n} personas</li>
+        </ol>
+      </nav>
+      <h1>{nombre} en Santa Clara del Mar</h1>
+      <p class="section-lead">{html.escape(d["desc"])} Alquiler temporario a 10 cuadras del mar.</p>
+      <ul class="chips" aria-label="Comodidades">{chips}</ul>
+      <a href="#contacto" class="btn">Consultar disponibilidad<span class="sr-only"> del departamento para {n} personas</span></a>
+    </div>
+  </section>
+
+  <section class="section depto-fotos" aria-labelledby="h-fotos">
+    <div class="wrap">
+      <h2 id="h-fotos">Fotos</h2>
+      <p class="section-lead">{len(fotos)} fotos del departamento. Tocá una para verla en grande.</p>
+      <ul class="galeria" data-depto="{n}">
+{galeria}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="h-detalle">
+    <div class="wrap depto-detalle">
+      <div>
+        <h2 id="h-detalle">Cómo es el departamento</h2>
+        <p>{html.escape(TEXTOS[n])}</p>
+        <h3 class="card-label" id="dist-{n}">Distribución</h3>
+        {d["dist"]}
+      </div>
+      <div>
+        <h2>Ubicación y horarios</h2>
+        <ul class="distances">
+          <li><span>Playa</span><strong>10 cuadras</strong></li>
+          <li><span>Colectivo 221</span><strong>2 cuadras</strong></li>
+          <li><span>Av. Montevideo (comercios)</span><strong>2 cuadras</strong></li>
+          <li><span>Acapulco</span><strong>8 cuadras</strong></li>
+          <li><span>Ingreso</span><strong>desde las 14 hs</strong></li>
+          <li><span>Egreso</span><strong>hasta las 10 hs</strong></li>
+        </ul>
+        <p class="depto-mapa"><a class="xlink" href="https://www.google.com/maps/dir/?api=1&amp;destination=-37.825866,-57.511990" target="_blank" rel="noopener">Cómo llegar<span class="sr-only"> (se abre en una pestaña nueva)</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-otros">
+    <div class="wrap">
+      <h2 id="h-otros">Otros departamentos</h2>
+      <ul class="otros">
+{otros}
+      </ul>
+    </div>
+  </section>
+
+  {form}
+
+  </main>
+
+  {pie}
+
+  {flotante}
+
+  {visor}
+
+  <script src="/script.js?v={version}"></script>
+</body>
+</html>
+"""
+
+
+for n in DEPTOS:
+    destino = RAIZ / url(n).strip("/") / "index.html"
+    destino.parent.mkdir(exist_ok=True)
+    destino.write_text(pagina(n), encoding="utf-8")
+    print("generado", destino.relative_to(RAIZ))

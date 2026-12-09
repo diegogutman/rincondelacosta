@@ -25,4 +25,33 @@
     <image:image><image:loc>https://rincondelacosta.com/img/depto-6-7.jpg</image:loc></image:image>
     <image:image><image:loc>https://rincondelacosta.com/img/depto-6-8.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://rincondelacosta.com/departamento-2-personas/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <image:image><image:loc>https://rincondelacosta.com/img/depto-2-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rincondelacosta.com/img/depto-2-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rincondelacosta.com/img/depto-2-3.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://rincondelacosta.com/departamento-4-personas/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <image:image><image:loc>https://rincondelacosta.com/img/depto-4-4.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rincondelacosta.com/img/depto-4-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rincondelacosta.com/img/depto-4-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rincondelacosta.com/img/depto-4-5.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rincondelacosta.com/img/depto-4-6.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rincondelacosta.com/img/depto-4-3.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://rincondelacosta.com/departamento-6-personas/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <image:image><image:loc>https://rincondelacosta.com/img/depto-6-8.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rincondelacosta.com/img/depto-6-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rincondelacosta.com/img/depto-6-3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rincondelacosta.com/img/depto-6-4.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rincondelacosta.com/img/depto-6-5.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rincondelacosta.com/img/depto-6-7.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rincondelacosta.com/img/depto-6-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rincondelacosta.com/img/depto-6-6.jpg</image:loc></image:image>
+  </url>
 </urlset>
