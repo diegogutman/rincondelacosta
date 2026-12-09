@@ -518,13 +518,14 @@ ul.thumbs button { width: 100%; }
 .paseo-camino i { position: absolute; left: -6px; width: 9px; height: 2px; margin-top: -1px; background: rgba(14,110,140,.35); border-radius: 2px; }
 .paseo-pies { position: absolute; top: 32px; left: 50%; width: 26px; height: 26px; will-change: transform; }
 .paseo-pies svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); }
-.paseo .suela { fill: #f4d6a0; stroke: var(--sea-dark); stroke-width: 1.3; }
-.paseo .tira { stroke: #e2574c; stroke-width: 2; stroke-linecap: round; fill: none; }
+.paseo .suela { fill: #e9b871; stroke: var(--sea-dark); stroke-width: 1.1; stroke-linejoin: round; }
+.paseo .tira { stroke: #e2574c; stroke-width: 1.9; stroke-linecap: round; fill: none; }
+.paseo .huella { fill: #f6dcae; }
 .paseo .tira-p { fill: #e2574c; }
 .paseo .pie-i, .paseo .pie-d { transition: transform .18s ease-out; }
-.paseo .pie-d { transform: translate(14px, 4px); }
-.paseo-pies.paso .pie-i { transform: translate(0, 4px); }
-.paseo-pies.paso .pie-d { transform: translate(14px, 0); }
+.paseo .pie-d { transform: translate(13px, 6px); }
+.paseo-pies.paso .pie-i { transform: translate(0, 6px); }
+.paseo-pies.paso .pie-d { transform: translate(13px, 0); }
 .paseo-cartel { position: absolute; right: calc(100% + 10px); top: 50%; transform: translate(6px, -50%); white-space: nowrap; background: var(--white); color: var(--sea-dark); font-size: .8rem; font-weight: 700; padding: .3rem .65rem; border-radius: 999px; box-shadow: 0 4px 12px rgba(14,60,80,.18); opacity: 0; transition: opacity .25s, transform .25s; }
 .paseo.andando .paseo-cartel { opacity: 1; transform: translate(0, -50%); }
 .paseo.llego .paseo-pies { opacity: 0; transition: opacity .3s .2s; }
@@ -566,3 +567,5 @@ ul.thumbs button { width: 100%; }
   .paseo-cartel { font-size: .7rem; padding: .2rem .5rem; right: calc(100% + 6px); }
   .wa-tip { font-size: .85rem; padding: .5rem .8rem; }
 }
+.paseo-pies { width: 34px; height: 34px; }
+@media (max-width: 640px) { .paseo-pies { width: 20px; height: 20px; } }

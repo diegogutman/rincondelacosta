@@ -267,15 +267,19 @@ lb.addEventListener("touchend", (e) => {
   const wa = document.getElementById("wa-float");
   // La guía de pesca y alojamiento va sin animaciones
   if (!wa || location.pathname.startsWith("/pesca-y-alojamiento")) return;
-  const ojota = (x, cls) =>
-    `<g class="${cls}" transform="translate(${x} 0)"><ellipse cx="6" cy="11" rx="5" ry="10" class="suela"/><path d="M6 6.5L2.2 10.5M6 6.5l3.8 4" class="tira"/><circle cx="6" cy="6.3" r="1.2" class="tira-p"/></g>`;
+  // Ojota vista desde arriba, con la punta hacia abajo (hacia el mar). La izquierda es la derecha espejada.
+  const ojota = (x, cls, espejo) =>
+    `<g class="${cls}" transform="translate(${x} 0)"><g${espejo ? ' transform="translate(12 0) scale(-1 1)"' : ""}>` +
+    `<path class="suela" d="M6 .8C8.5 .8 9.3 3 9.1 6C8.9 9 8.9 11 9.8 14C10.7 17.5 10.4 21.2 6.4 21.4C2.4 21.6 1.3 18 1.7 14.5C2.1 11.5 3.1 9 2.9 6C2.7 3 3.5 .8 6 .8Z"/>` +
+    `<path class="huella" transform="translate(1.2 2.2) scale(.8)" d="M6 .8C8.5 .8 9.3 3 9.1 6C8.9 9 8.9 11 9.8 14C10.7 17.5 10.4 21.2 6.4 21.4C2.4 21.6 1.3 18 1.7 14.5C2.1 11.5 3.1 9 2.9 6C2.7 3 3.5 .8 6 .8Z"/>` +
+    `<path class="tira" d="M5.4 17.2 2.4 10.6M5.4 17.2l4.3-6.3"/><circle class="tira-p" cx="5.4" cy="17.3" r="1.2"/></g></g>`;
   const paseo = document.createElement("div");
   paseo.className = "paseo";
   paseo.setAttribute("aria-hidden", "true");
   paseo.innerHTML =
     `<svg class="paseo-casa" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>` +
     `<div class="paseo-camino">${"<i></i>".repeat(11)}</div>` +
-    `<div class="paseo-pies"><svg viewBox="0 0 26 26">${ojota(0, "pie-i")}${ojota(14, "pie-d")}</svg><span class="paseo-cartel">Salís de casa</span></div>` +
+    `<div class="paseo-pies"><svg viewBox="0 0 26 28">${ojota(0, "pie-i", true)}${ojota(13, "pie-d")}</svg><span class="paseo-cartel">Salís de casa</span></div>` +
     `<svg class="paseo-mar" viewBox="0 0 36 14"><path d="M0 7c3-4 6-4 9 0s6 4 9 0 6-4 9 0 6 4 9 0v7H0z"/></svg>`;
   document.body.appendChild(paseo);
   paseo.querySelectorAll(".paseo-camino i").forEach((t, i) => (t.style.top = i * 10 + "%"));
