@@ -265,7 +265,8 @@ lb.addEventListener("touchend", (e) => {
 // ---------- Paseo al mar: unas ojotas caminan las 10 cuadras mientras bajás ----------
 (() => {
   const wa = document.getElementById("wa-float");
-  if (!wa) return;
+  // La guía de pesca y alojamiento va sin animaciones
+  if (!wa || location.pathname.startsWith("/pesca-y-alojamiento")) return;
   const ojota = (x, cls) =>
     `<g class="${cls}" transform="translate(${x} 0)"><ellipse cx="6" cy="11" rx="5" ry="10" class="suela"/><path d="M6 6.5L2.2 10.5M6 6.5l3.8 4" class="tira"/><circle cx="6" cy="6.3" r="1.2" class="tira-p"/></g>`;
   const paseo = document.createElement("div");
@@ -282,14 +283,7 @@ lb.addEventListener("touchend", (e) => {
   const tip = document.createElement("span");
   tip.className = "wa-tip";
   tip.setAttribute("aria-hidden", "true");
-  tip.innerHTML = '<span class="t-mar">¡Llegaste a la playa! Consultá tu fecha</span><span class="t-llave">Tu llave te espera · Consultá</span>';
-
-  // En el celular: una llavecita colgando, mucho más discreta
-  const llavero = document.createElement("div");
-  llavero.className = "llavero";
-  llavero.setAttribute("aria-hidden", "true");
-  llavero.innerHTML = '<svg class="llave" viewBox="0 0 14 30"><circle cx="7" cy="6" r="4.3"/><path d="M7 10.3V27.5M7 21.5h3.2M7 25.5h2.4"/></svg>';
-  document.body.appendChild(llavero);
+  tip.textContent = "¡Llegaste a la playa! Consultá tu fecha";
   const gotas = document.createElement("span");
   gotas.className = "gotas";
   gotas.setAttribute("aria-hidden", "true");
@@ -312,17 +306,11 @@ lb.addEventListener("touchend", (e) => {
     paseo.classList.add("andando");
     clearTimeout(quieto);
     quieto = setTimeout(() => paseo.classList.remove("andando"), 1200);
-    // llavero (celular)
-    const lTop = llavero.getBoundingClientRect().top;
-    const waTop = innerHeight - wa.offsetHeight - parseFloat(getComputedStyle(wa).bottom);
-    const libre = waTop - 14 - lTop - 30;
     const ahora = p >= 0.985;
-    llavero.style.height = (ahora ? waTop - lTop - 2 : Math.max(10, 10 + p * (libre - 10))) + "px";
     if (ahora !== llego) {
       llego = ahora;
       paseo.classList.toggle("llego", llego);
       wa.classList.toggle("mojado", llego);
-      llavero.classList.toggle("llego", llego);
     }
   };
   const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(draw); } };
