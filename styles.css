@@ -572,3 +572,31 @@ ul.thumbs button { width: 100%; }
 
 /* Piecitos descalzos */
 .paseo .planta, .paseo .dedo { fill: #e3ad74; stroke: #8a5a2e; stroke-width: .7; }
+
+
+/* ===== Apartado: se aceptan mascotas ===== */
+.mascotas-wrap { padding: 0 0 4.5rem; }
+.mascotas { display: grid; grid-template-columns: auto 1fr auto; gap: 1.6rem; align-items: center; background: #e6f2f5; border-radius: var(--radius); padding: 1.4rem 2rem; }
+.mascota-ilus { width: 104px; height: auto; }
+.mascotas h2 { font-size: clamp(1.4rem, 2.6vw, 1.8rem); color: var(--sea-dark); margin-bottom: .3rem; }
+.mascotas p { color: var(--ink); max-width: 560px; }
+@media (prefers-reduced-motion: no-preference) {
+  .mascota-ilus { animation: saludo 3.5s ease-in-out infinite; transform-origin: 50% 90%; }
+}
+@keyframes saludo { 0%, 70%, 100% { transform: rotate(0); } 78% { transform: rotate(-6deg); } 86% { transform: rotate(5deg); } 94% { transform: rotate(-3deg); } }
+@media (max-width: 760px) {
+  .mascotas { grid-template-columns: 1fr; text-align: center; justify-items: center; padding: 1.6rem 1.2rem; }
+  .mascota-ilus { width: 88px; }
+}
+.mascota-ilus { width: 112px; min-width: 112px; }
+@media (max-width: 760px) { .mascota-ilus { width: 92px; min-width: 92px; } }
+
+
+/* ===== Número de WhatsApp visible, para copiar ===== */
+.wa-numero { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; margin-top: .9rem; font-size: .95rem; color: rgba(255,255,255,.85); }
+.wa-numero .num { font-weight: 700; font-size: 1.05rem; color: var(--white); letter-spacing: .02em; font-variant-numeric: tabular-nums; user-select: all; }
+.copiar { font: inherit; font-size: .8rem; font-weight: 700; color: inherit; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.45); border-radius: 999px; padding: .2rem .7rem; cursor: pointer; }
+.copiar:hover { background: rgba(255,255,255,.22); }
+.copiado { font-size: .8rem; font-weight: 700; color: #bff0d2; }
+.wa-numero-pie { justify-content: center; margin: .2rem 0; font-size: .9rem; }
+.wa-numero-pie .num { font-size: .95rem; }

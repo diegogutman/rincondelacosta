@@ -91,6 +91,7 @@ def pagina(n):
             "url": canonica,
             "image": [f"{SITIO}/img/{a}" for a, _ in fotos],
             "occupancy": {"@type": "QuantitativeValue", "maxValue": int(n)},
+            "petsAllowed": True,
             "amenityFeature": [
                 {"@type": "LocationFeatureSpecification", "name": c, "value": True} for c in d["chips"]
             ],

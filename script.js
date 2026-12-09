@@ -6,6 +6,23 @@ const waLink = (text) =>
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
+// ===== Copiar el número de WhatsApp =====
+document.querySelectorAll("[data-copiar]").forEach((btn) =>
+  btn.addEventListener("click", async () => {
+    const aviso = btn.nextElementSibling;
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copiar);
+      aviso.textContent = "¡Copiado!";
+    } catch {
+      // Sin acceso al portapapeles: seleccionar el número para copiarlo a mano
+      getSelection().selectAllChildren(btn.previousElementSibling);
+      aviso.textContent = "Seleccionado: copialo con Ctrl+C";
+    }
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => (aviso.textContent = ""), 2500);
+  })
+);
+
 // ===== Menú hamburguesa (celular) =====
 const burger = document.querySelector(".burger");
 const menu = document.getElementById("menu-principal");
@@ -47,6 +64,11 @@ document.querySelectorAll("[data-capacidad]").forEach((btn) =>
     form.capacidad.value = btn.dataset.capacidad;
     actualizarPersonas();
   })
+);
+
+// "Consultar con mi mascota" marca la casilla del formulario
+document.querySelectorAll("[data-mascota]").forEach((btn) =>
+  btn.addEventListener("click", () => { if (form.mascota) form.mascota.checked = true; })
 );
 
 // Fechas: no permitir días pasados y que la salida sea posterior a la llegada
@@ -161,6 +183,7 @@ form.addEventListener("submit", (e) => {
       `• Día preferido: ${d.dia_pesca.value ? fmt(d.dia_pesca.value) : "a coordinar"}\n` +
       `• Duración: ${d.duracion.value.toLowerCase()}`;
   }
+  if (conAloja && d.mascota?.checked) msg += `\n• Viajamos con mascota 🐾`;
   if (d.telefono.value.trim()) msg += `\n\n• Teléfono: ${d.telefono.value.trim()}`;
   if (d.mensaje.value.trim()) msg += `\n\n${d.mensaje.value.trim()}`;
   window.open(waLink(msg), "_blank", "noopener");
