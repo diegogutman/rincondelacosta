@@ -569,3 +569,6 @@ ul.thumbs button { width: 100%; }
 }
 .paseo-pies { width: 34px; height: 34px; }
 @media (max-width: 640px) { .paseo-pies { width: 20px; height: 20px; } }
+
+/* Piecitos descalzos */
+.paseo .planta, .paseo .dedo { fill: #e3ad74; stroke: #8a5a2e; stroke-width: .7; }

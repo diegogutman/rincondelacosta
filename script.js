@@ -267,12 +267,12 @@ lb.addEventListener("touchend", (e) => {
   const wa = document.getElementById("wa-float");
   // La guía de pesca y alojamiento va sin animaciones
   if (!wa || location.pathname.startsWith("/pesca-y-alojamiento")) return;
-  // Ojota vista desde arriba, con la punta hacia abajo (hacia el mar). La izquierda es la derecha espejada.
+  // Huella de pie descalzo vista desde arriba, con los dedos hacia abajo (hacia el mar). El izquierdo es el derecho espejado.
   const ojota = (x, cls, espejo) =>
     `<g class="${cls}" transform="translate(${x} 0)"><g${espejo ? ' transform="translate(12 0) scale(-1 1)"' : ""}>` +
-    `<path class="suela" d="M6 .8C8.5 .8 9.3 3 9.1 6C8.9 9 8.9 11 9.8 14C10.7 17.5 10.4 21.2 6.4 21.4C2.4 21.6 1.3 18 1.7 14.5C2.1 11.5 3.1 9 2.9 6C2.7 3 3.5 .8 6 .8Z"/>` +
-    `<path class="huella" transform="translate(1.2 2.2) scale(.8)" d="M6 .8C8.5 .8 9.3 3 9.1 6C8.9 9 8.9 11 9.8 14C10.7 17.5 10.4 21.2 6.4 21.4C2.4 21.6 1.3 18 1.7 14.5C2.1 11.5 3.1 9 2.9 6C2.7 3 3.5 .8 6 .8Z"/>` +
-    `<path class="tira" d="M5.4 17.2 2.4 10.6M5.4 17.2l4.3-6.3"/><circle class="tira-p" cx="5.4" cy="17.3" r="1.2"/></g></g>`;
+    `<path class="planta" d="M6 1C8.3 1 9 3 8.8 5.6C8.6 8.4 8.6 10.2 9.4 12.6C10.2 15.2 9.6 16.8 6.6 16.9C3.4 17 2.3 15.4 2.6 12.8C2.9 10.4 3.3 8.4 3.2 5.6C3.1 3 3.7 1 6 1Z"/>` +
+    `<circle class="dedo" cx="3.9" cy="19.3" r="1.6"/><circle class="dedo" cx="6.2" cy="20" r="1.1"/>` +
+    `<circle class="dedo" cx="7.9" cy="19.6" r="1"/><circle class="dedo" cx="9.2" cy="18.7" r=".9"/><circle class="dedo" cx="10.1" cy="17.5" r=".8"/></g></g>`;
   const paseo = document.createElement("div");
   paseo.className = "paseo";
   paseo.setAttribute("aria-hidden", "true");
