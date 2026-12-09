@@ -2,8 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://rincondelacosta.com/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://rincondelacosta.com/img/portada.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rincondelacosta.com/img/portada-16x9.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rincondelacosta.com/img/portada-4x3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rincondelacosta.com/img/portada-1x1.jpg</image:loc></image:image>
     <image:image><image:loc>https://rincondelacosta.com/img/depto-2-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://rincondelacosta.com/img/depto-2-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://rincondelacosta.com/img/depto-2-3.jpg</image:loc></image:image>

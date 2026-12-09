@@ -25,7 +25,6 @@
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preload" as="image" href="img/portada.jpg">
 
   <script type="application/ld+json">
 {
@@ -37,6 +36,9 @@
   "description": "Departamentos de alquiler temporario para 2, 4 y 6 personas en Santa Clara del Mar, a 10 cuadras del mar. Wifi, TV por cable, agua caliente y patio con parrilla.",
   "url": "https://rincondelacosta.com/",
   "image": [
+    "https://rincondelacosta.com/img/portada-16x9.jpg",
+    "https://rincondelacosta.com/img/portada-4x3.jpg",
+    "https://rincondelacosta.com/img/portada-1x1.jpg",
     "https://rincondelacosta.com/img/portada.jpg",
     "https://rincondelacosta.com/img/depto-2-2.jpg",
     "https://rincondelacosta.com/img/depto-4-4.jpg",
@@ -122,6 +124,25 @@
   "inLanguage": "es-AR"
 }
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://rincondelacosta.com/#pagina",
+  "url": "https://rincondelacosta.com/",
+  "name": "Alquiler temporario en Santa Clara del Mar | Rincón de la Costa",
+  "inLanguage": "es-AR",
+  "about": { "@id": "https://rincondelacosta.com/#alojamiento" },
+  "thumbnailUrl": "https://rincondelacosta.com/img/portada-4x3.jpg",
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://rincondelacosta.com/img/portada.jpg",
+    "width": 1200,
+    "height": 600,
+    "caption": "Frente de los departamentos Rincón de la Costa en Santa Clara del Mar"
+  }
+}
+  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -142,6 +163,7 @@
   <main id="contenido" tabindex="-1">
 
   <section class="hero">
+    <img class="hero-img" src="img/portada.jpg" alt="Frente de los departamentos Rincón de la Costa en Santa Clara del Mar" width="1200" height="600" fetchpriority="high">
     <div class="wrap hero-inner">
       <h1 class="eyebrow">Departamentos temporarios en Santa Clara del Mar</h1>
       <p class="hero-title">Tu lugar tranquilo,<br>a pocas cuadras del mar</p>
