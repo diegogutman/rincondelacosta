@@ -464,3 +464,6 @@ ul.thumbs button { width: 100%; }
 .consejos p { color: var(--muted); }
 @media (max-width: 640px) { .consejos { grid-template-columns: 1fr; } }
 .footer a:not(.xlink):not(.btn) { color: var(--white); }
+
+.pesca-cta { display: flex; flex-wrap: wrap; gap: .8rem; }
+.nav nav a[aria-current="page"] { color: var(--sea); font-weight: 700; }

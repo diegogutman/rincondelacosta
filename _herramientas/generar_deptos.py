@@ -348,7 +348,7 @@ def pagina_guia():
   <!-- Página generada por _herramientas/generar_deptos.py: no editar a mano -->
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-  {encabezado}
+  {encabezado.replace('href="/pesca-y-alojamiento/"', 'href="/pesca-y-alojamiento/" aria-current="page"')}
 
   <main id="contenido" tabindex="-1">
 
